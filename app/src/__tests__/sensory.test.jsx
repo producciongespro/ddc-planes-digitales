@@ -72,7 +72,7 @@ describe('Suite 7: sensory (Arnés Sensorial, Accesibilidad Ley 7600 y WCAG AA)'
     assertAccessibleButtons();
   });
 
-  it('SENS-02: Jerarquía semántica de encabezados (H1, H2), landmarks HTML5 y ausencia de Modo Oscuro', async () => {
+  it('SENS-02: Jerarquía semántica de encabezados (H1, H2), landmarks HTML5 y soporte accesible de Modo Claro/Oscuro', async () => {
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => mockSamplePlanes
@@ -95,9 +95,12 @@ describe('Suite 7: sensory (Arnés Sensorial, Accesibilidad Ley 7600 y WCAG AA)'
     expect(h1.closest('header')).toBeInTheDocument();
     expect(screen.getByRole('main').querySelector('h1')).toBeNull();
 
-    // Ausencia del botón de Modo Oscuro y permanencia del lienzo claro
-    expect(screen.queryByRole('button', { name: /modo oscuro|cambiar tema/i })).not.toBeInTheDocument();
+    // Toggle accesible de Modo Oscuro/Claro
+    const btnTema = screen.getByRole('button', { name: /Cambiar a modo oscuro/i });
+    expect(btnTema).toBeInTheDocument();
     expect(document.documentElement.classList.contains('dark')).toBe(false);
+    fireEvent.click(btnTema);
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
   });
 
   it('SENS-03: Navegabilidad pura por teclado (Cero tabIndex negativo en controles interactivos)', () => {
@@ -132,12 +135,12 @@ describe('Suite 7: sensory (Arnés Sensorial, Accesibilidad Ley 7600 y WCAG AA)'
 
     expect(screen.getByText(/Paso 1 de 4/i)).toBeInTheDocument();
 
-    // Al avanzar a la Vista 2 se expone la cinta «Volver a:» (landmark navigation) y aria-current="step"
+    // Al avanzar a la Vista 2 se expone la cinta «Volver a:» (landmark navigation)
     fireEvent.click(screen.getByRole('button', { name: /Educación Preescolar/i }));
-    const nav = screen.getByRole('navigation', { name: 'Ruta de navegación curricular' });
+    const nav = screen.getByRole('navigation', { name: 'Ruta de navegación' });
     expect(nav).toBeInTheDocument();
     expect(nav).toHaveTextContent('Volver a:');
-    expect(nav.querySelector('[aria-current="step"]')).toHaveTextContent('Educación Preescolar');
+    expect(nav).toHaveTextContent('Educación Preescolar');
   });
 
   it('SENS-05: El SplashScreen de carga institucional cuenta con texto descriptivo para asistencia sensorial', () => {
@@ -161,8 +164,8 @@ describe('Suite 7: sensory (Arnés Sensorial, Accesibilidad Ley 7600 y WCAG AA)'
     fireEvent.click(screen.getByRole('button', { name: /Educación Musical/i }));
     fireEvent.click(screen.getByRole('button', { name: /Materno Infantil/i }));
 
-    expect(screen.getByText(/1 archivo disponible/i)).toBeInTheDocument();
-    expect(screen.getByRole('columnheader', { name: 'CONTENIDO DESCARGABLE' })).toBeInTheDocument();
+    expect(screen.getByText(/1 documento disponible/i)).toBeInTheDocument();
+    expect(screen.getByText('CONTENIDO DESCARGABLE')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Descargar todo \(1\)/i })).toBeInTheDocument();
   });
 

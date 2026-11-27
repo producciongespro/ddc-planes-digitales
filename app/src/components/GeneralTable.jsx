@@ -30,65 +30,34 @@ export const ordenarGrados = (a, b) => {
   return a.localeCompare(b, 'es');
 };
 
-// Paleta de 14 temas cromáticos 3D en CSS puro (cero imágenes de botones)
-export const BUTTON_3D_THEMES = [
-  {
-    key: 'teal',
-    classes: 'bg-gradient-to-b from-[#14b8a6] to-[#0d9488] border-[#0f766e] hover:from-[#2dd4bf] hover:to-[#0d9488] shadow-teal-900/20'
-  },
-  {
-    key: 'amber',
-    classes: 'bg-gradient-to-b from-[#f59e0b] to-[#d97706] border-[#b45309] hover:from-[#fbbf24] hover:to-[#d97706] shadow-amber-900/20'
-  },
-  {
-    key: 'blue',
-    classes: 'bg-gradient-to-b from-[#0284c7] to-[#0369a1] border-[#075985] hover:from-[#0ea5e9] hover:to-[#0284c7] shadow-sky-900/20'
-  },
-  {
-    key: 'indigo',
-    classes: 'bg-gradient-to-b from-[#4f46e5] to-[#4338ca] border-[#3730a3] hover:from-[#6366f1] hover:to-[#4f46e5] shadow-indigo-900/20'
-  },
-  {
-    key: 'rose',
-    classes: 'bg-gradient-to-b from-[#f43f5e] to-[#e11d48] border-[#be123c] hover:from-[#fb7185] hover:to-[#e11d48] shadow-rose-900/20'
-  },
-  {
-    key: 'purple',
-    classes: 'bg-gradient-to-b from-[#9333ea] to-[#7e22ce] border-[#6b21a8] hover:from-[#a855f7] hover:to-[#7e22ce] shadow-purple-900/20'
-  },
-  {
-    key: 'emerald',
-    classes: 'bg-gradient-to-b from-[#10b981] to-[#059669] border-[#047857] hover:from-[#34d399] hover:to-[#059669] shadow-emerald-900/20'
-  },
-  {
-    key: 'cyan',
-    classes: 'bg-gradient-to-b from-[#06b6d4] to-[#0891b2] border-[#0e7490] hover:from-[#22d3ee] hover:to-[#0891b2] shadow-cyan-900/20'
-  },
-  {
-    key: 'orange',
-    classes: 'bg-gradient-to-b from-[#f97316] to-[#ea580c] border-[#c2410c] hover:from-[#fb923c] hover:to-[#ea580c] shadow-orange-900/20'
-  },
-  {
-    key: 'violet',
-    classes: 'bg-gradient-to-b from-[#7c3aed] to-[#6d28d9] border-[#5b21b6] hover:from-[#8b5cf6] hover:to-[#6d28d9] shadow-violet-900/20'
-  },
-  {
-    key: 'fuchsia',
-    classes: 'bg-gradient-to-b from-[#d946ef] to-[#c026d3] border-[#a21caf] hover:from-[#e879f9] hover:to-[#c026d3] shadow-fuchsia-900/20'
-  },
-  {
-    key: 'lime',
-    classes: 'bg-gradient-to-b from-[#65a30d] to-[#4d7c0f] border-[#3f6212] hover:from-[#84cc16] hover:to-[#4d7c0f] shadow-lime-900/20'
-  },
-  {
-    key: 'red',
-    classes: 'bg-gradient-to-b from-[#ef4444] to-[#dc2626] border-[#b91c1c] hover:from-[#f87171] hover:to-[#dc2626] shadow-red-900/20'
-  },
-  {
-    key: 'royal',
-    classes: 'bg-gradient-to-b from-[#1d4ed8] to-[#1e40af] border-[#1e3a8a] hover:from-[#2563eb] hover:to-[#1d4ed8] shadow-blue-900/20'
-  }
+// Paleta institucional sólida basada en las 4 propuestas de Diseño (documentacion/diseño/nueva/)
+export const PALETA_OFERTAS = {
+  PREESCOLAR: '#DC8B1B',
+  'I-II-CICLOS': '#2277B8',
+  'III-DIVERSIFICADA': '#4A4B9F',
+  EPJA: '#359A84',
+  ESPECIAL: '#6A4196',
+  INTERCULTURAL: '#DC3B53',
+  UNIDOCENTES: '#0B6875'
+};
+
+export const PALETA_DINAMICA = [
+  '#0B6875', // Petróleo
+  '#359A84', // Verde azulado
+  '#2277B8', // Azul medio
+  '#6A4196', // Morado
+  '#DC3B53', // Rojo coral
+  '#DC8B1B', // Ámbar
+  '#1E98C2', // Celeste
+  '#4A4B9F'  // Índigo
 ];
+
+// Conservado por compatibilidad con pruebas unitarias existentes
+export const BUTTON_3D_THEMES = PALETA_DINAMICA.map((hex, idx) => ({
+  key: `theme-${idx}`,
+  hex,
+  classes: ''
+}));
 
 const ORDEN_OFERTAS_CODIGO = [
   'PREESCOLAR',
@@ -100,64 +69,28 @@ const ORDEN_OFERTAS_CODIGO = [
   'UNIDOCENTES'
 ];
 
-function obtenerTemaPorIndice(index, badgeColor) {
-  if (badgeColor) {
-    const mapColor = badgeColor === 'yellow' ? 'orange' : badgeColor;
-    const found = BUTTON_3D_THEMES.find((t) => t.key === mapColor);
-    if (found) return found.classes;
+function obtenerColorOferta(ofertaCodigo = '', index = 0) {
+  if (ofertaCodigo && PALETA_OFERTAS[ofertaCodigo]) {
+    return PALETA_OFERTAS[ofertaCodigo];
   }
-  const safeIndex = Math.max(0, index);
-  return BUTTON_3D_THEMES[safeIndex % BUTTON_3D_THEMES.length].classes;
+  return PALETA_DINAMICA[Math.max(0, index) % PALETA_DINAMICA.length];
 }
 
-/**
- * Particiona una lista de N elementos en las 4 zonas del anillo orbital en flujo real CSS
- * (top, left, right, bottom) manteniendo estrictamente el orden secuencial 0..N-1 en el DOM.
- */
+function obtenerColorDinamico(index = 0) {
+  return PALETA_DINAMICA[Math.max(0, index) % PALETA_DINAMICA.length];
+}
+
+// Conservado por compatibilidad con pruebas unitarias existentes
 export function obtenerZonasOrbitales(items = []) {
   const total = items.length;
-  let topCount = 0;
-  let leftCount = 0;
-  let rightCount = 0;
-
-  if (total === 1) {
-    topCount = 0; leftCount = 0; rightCount = 0;
-  } else if (total === 2 || total === 3) {
-    topCount = 0; leftCount = 1; rightCount = 1;
-  } else if (total === 4) {
-    topCount = 0; leftCount = 2; rightCount = 2;
-  } else if (total === 5) {
-    topCount = 1; leftCount = 2; rightCount = 2;
-  } else if (total === 6 || total === 7) {
-    topCount = 0; leftCount = 3; rightCount = 3;
-  } else if (total === 8) {
-    topCount = 1; leftCount = 3; rightCount = 3;
-  } else if (total <= 12) {
-    // Densidad media (ej. Unidocente 11): 3 arriba + 3 izq + 3 der + 2 abajo
-    topCount = 3; leftCount = 3; rightCount = 3;
-  } else if (total <= 14) {
-    // Densidad media-alta (ej. Primaria 13): 3 arriba + 4 izq + 4 der + 2 abajo (cero filas huérfanas)
-    topCount = 3; leftCount = 4; rightCount = 4;
-  } else {
-    // Alta densidad (ej. Secundaria 21): 5 arriba + 6 izq (3x2) + 6 der (3x2) + 4 abajo = 21 (cero filas huérfanas)
-    topCount = 5; leftCount = 6; rightCount = 6;
-  }
-
-  const topItems = items.slice(0, topCount).map((item, i) => ({ item, globalIndex: i }));
-  const leftItems = items
-    .slice(topCount, topCount + leftCount)
-    .map((item, i) => ({ item, globalIndex: topCount + i }));
-  const rightItems = items
-    .slice(topCount + leftCount, topCount + leftCount + rightCount)
-    .map((item, i) => ({ item, globalIndex: topCount + leftCount + i }));
-  const bottomItems = items
-    .slice(topCount + leftCount + rightCount)
-    .map((item, i) => ({ item, globalIndex: topCount + leftCount + rightCount + i }));
-
+  const topItems = [];
+  const leftItems = items.slice(0, Math.ceil(total / 2)).map((item, i) => ({ item, globalIndex: i }));
+  const rightItems = items.slice(Math.ceil(total / 2)).map((item, i) => ({ item, globalIndex: Math.ceil(total / 2) + i }));
+  const bottomItems = [];
   return { topItems, leftItems, rightItems, bottomItems };
 }
 
-// Extrae el numeral (1°..12°) o sigla corta para el medallón circular en la Vista 3 (Grado)
+// Extrae el numeral (1°..12°) o sigla corta para la caja izquierda en Vista 3 (Grado)
 function obtenerInsigniaGrado(grado = '') {
   const matchGrado = String(grado).match(/(\d{1,2})°/);
   if (matchGrado) return `${matchGrado[1]}°`;
@@ -178,399 +111,100 @@ function obtenerInsigniaGrado(grado = '') {
   return (limpio.slice(0, 2) || 'G').toUpperCase();
 }
 
-// Calcula el tamaño tipográfico fluido para la portada del cuaderno en Vista 3
-// midiendo la palabra individual más larga para que NINGUNA palabra se parta jamás a la mitad
-function obtenerFontSizeCuaderno(texto = '') {
-  const limpio = String(texto).trim();
-  const palabras = limpio.split(/\s+/).filter(Boolean);
-  const maxWordLen = palabras.reduce((max, w) => Math.max(max, w.length), 0);
-  const totalLen = limpio.length;
-
-  if (maxWordLen <= 7 && totalLen <= 14) return 'clamp(1.15rem, 1.85vw, 1.80rem)';
-  if (maxWordLen <= 10 && totalLen <= 22) return 'clamp(1.0rem, 1.50vw, 1.48rem)';
-  if (maxWordLen <= 13 && totalLen <= 32) return 'clamp(0.85rem, 1.22vw, 1.20rem)';
-  return 'clamp(0.72rem, 1.02vw, 1.0rem)';
-}
-
 /**
- * Botón píldora 3D reutilizable en CSS + SVG con medallón circular izquierdo (+60% escala y presencia,
- * con adaptación inteligente de densidad para que 11, 13 o 20 botones quepan en órbita sin scroll).
+ * Globo de diálogo del personaje en CSS puro.
  */
-function PillButton3D({ label, badge, themeClasses, onClick, density = 'normal', className = '' }) {
-  const paddingClasses =
-    density === 'high'
-      ? 'gap-2.5 px-3 py-1.5 sm:py-2 rounded-xl border-b-[4px]'
-      : density === 'medium'
-        ? 'gap-3 px-3.5 py-2 sm:py-2.5 rounded-2xl border-b-[5px]'
-        : 'gap-3 sm:gap-3.5 px-4 sm:px-4.5 py-2.5 sm:py-3 rounded-2xl border-b-[5px]';
-
-  const medallionClasses =
-    density === 'high'
-      ? 'w-8 h-8 sm:w-9 sm:h-9'
-      : density === 'medium'
-        ? 'w-9 h-9 sm:w-10 sm:h-10'
-        : 'w-10 h-10 sm:w-12 sm:h-12';
-
-  const textClasses =
-    density === 'high'
-      ? 'text-xs sm:text-sm lg:text-[14px] leading-tight'
-      : density === 'medium'
-        ? 'text-sm sm:text-base lg:text-[15.5px] leading-tight'
-        : 'text-sm sm:text-base lg:text-lg leading-snug';
-
-  const widthClasses =
-    density === 'high'
-      ? 'w-full min-w-0 max-w-[305px]'
-      : density === 'medium'
-        ? 'w-full min-w-0 max-w-[355px]'
-        : 'w-full min-w-0 sm:min-w-[260px] lg:min-w-[295px] max-w-[385px]';
+function SpeechBubble({ paso, mensaje, pointer = 'bottom-right', className = '' }) {
+  const pointerClass =
+    pointer === 'left'
+      ? 'ddc-speech-bubble--left'
+      : pointer === 'bottom-left'
+        ? 'ddc-speech-bubble--bottom-left'
+        : 'ddc-speech-bubble--bottom-right';
 
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`group relative ${widthClasses} flex items-center ${paddingClasses} text-white shadow-lg hover:shadow-xl active:translate-y-[2px] transition-all duration-150 cursor-pointer select-none focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 ${themeClasses} ${className}`}
-    >
-      <span
-        aria-hidden="true"
-        className={`${medallionClasses} rounded-full bg-white/25 border-2 border-white/60 flex items-center justify-center flex-shrink-0 text-white font-black shadow-inner group-hover:scale-105 transition-transform`}
-      >
-        {badge}
-      </span>
-      <span className={`${textClasses} font-black text-white text-left tracking-tight drop-shadow-xs break-words flex-1`}>
-        {label}
-      </span>
-    </button>
-  );
-}
-
-/**
- * Escenario Orbital en Flujo Real CSS Grid / Flexbox de Área Completa (Cero position:absolute, cero scroll vertical).
- */
-function OrbitalFlowStage({ items, density = 'normal', centerNode, renderButton }) {
-  const { topItems, leftItems, rightItems, bottomItems } = obtenerZonasOrbitales(items);
-  const isHighDensity = density === 'high';
-
-  const renderTopZone = () => {
-    if (topItems.length === 0) return null;
-    if (topItems.length === 1) {
-      return (
-        <div className="flex justify-center w-full">
-          {renderButton(topItems[0].item, topItems[0].globalIndex, '')}
-        </div>
-      );
-    }
-    if (topItems.length === 2) {
-      return (
-        <div className="flex flex-wrap justify-center gap-8 lg:gap-16 w-full">
-          {topItems.map(({ item, globalIndex }) => renderButton(item, globalIndex, ''))}
-        </div>
-      );
-    }
-    if (topItems.length === 3) {
-      return (
-        <div className="grid grid-cols-3 gap-4 lg:gap-7 xl:gap-9 items-end justify-items-center w-full max-w-[1260px] mx-auto">
-          {topItems.map(({ item, globalIndex }, i) =>
-            renderButton(item, globalIndex, i === 1 ? '-translate-y-1.5' : 'translate-y-1')
-          )}
-        </div>
-      );
-    }
-    if (topItems.length === 4) {
-      return (
-        <div className="grid grid-cols-4 gap-3 lg:gap-5 items-end justify-items-center w-full max-w-[1440px] mx-auto">
-          {topItems.map(({ item, globalIndex }, i) =>
-            renderButton(item, globalIndex, i === 1 || i === 2 ? '-translate-y-1.5' : 'translate-y-1')
-          )}
-        </div>
-      );
-    }
-    // 5 botones en el arco superior (ej. Secundaria 21 asignaturas: 5 arriba + 6 izq + 6 der + 4 abajo)
-    return (
-      <div className="grid grid-cols-5 gap-2.5 lg:gap-4 items-end justify-items-center w-full max-w-[1620px] mx-auto">
-        {topItems.map(({ item, globalIndex }, i) => {
-          const curve =
-            i === 2
-              ? '-translate-y-1.5'
-              : i === 1 || i === 3
-                ? '-translate-y-0.5'
-                : 'translate-y-1.5';
-          return renderButton(item, globalIndex, curve);
-        })}
-      </div>
-    );
-  };
-
-  const renderBottomZone = () => {
-    if (bottomItems.length === 0) return null;
-    if (bottomItems.length === 1) {
-      return (
-        <div className="flex justify-center w-full">
-          {renderButton(bottomItems[0].item, bottomItems[0].globalIndex, '')}
-        </div>
-      );
-    }
-    if (bottomItems.length === 2) {
-      return (
-        <div className="flex flex-wrap justify-center gap-8 lg:gap-16 xl:gap-24 w-full">
-          {bottomItems.map(({ item, globalIndex }) => renderButton(item, globalIndex, ''))}
-        </div>
-      );
-    }
-    if (bottomItems.length === 3) {
-      return (
-        <div className="grid grid-cols-3 gap-4 lg:gap-7 xl:gap-9 items-start justify-items-center w-full max-w-[1260px] mx-auto">
-          {bottomItems.map(({ item, globalIndex }, i) =>
-            renderButton(item, globalIndex, i === 1 ? 'translate-y-1.5' : '-translate-y-1')
-          )}
-        </div>
-      );
-    }
-    if (bottomItems.length === 4) {
-      return (
-        <div className="grid grid-cols-4 gap-3 lg:gap-5 items-start justify-items-center w-full max-w-[1440px] mx-auto">
-          {bottomItems.map(({ item, globalIndex }, i) =>
-            renderButton(item, globalIndex, i === 1 || i === 2 ? 'translate-y-1.5' : '-translate-y-1')
-          )}
-        </div>
-      );
-    }
-    // 5 o más botones inferiores
-    const filaSuperiorInferior = bottomItems.slice(0, 4);
-    const apiceInferior = bottomItems.slice(4);
-    return (
-      <div className="flex flex-col items-center gap-2.5 w-full">
-        <div className="grid grid-cols-4 gap-3 lg:gap-5 items-start justify-items-center w-full max-w-[1440px] mx-auto">
-          {filaSuperiorInferior.map(({ item, globalIndex }, i) =>
-            renderButton(item, globalIndex, i === 1 || i === 2 ? 'translate-y-1' : '-translate-y-1')
-          )}
-        </div>
-        {apiceInferior.length > 0 && (
-          <div className="flex flex-wrap justify-center gap-4 w-full">
-            {apiceInferior.map(({ item, globalIndex }) => renderButton(item, globalIndex, ''))}
-          </div>
-        )}
-      </div>
-    );
-  };
-
-  return (
-    <div
-      data-orbital-stage="true"
-      data-orbital-density={density}
-      className="w-full max-w-[1640px] flex-1 min-h-0 mx-auto flex flex-col items-center justify-evenly py-1 sm:py-2 gap-y-2 lg:gap-y-3"
-    >
-      {/* ZONA 1: ARCO SUPERIOR */}
-      {renderTopZone()}
-
-      {/* ZONA 2: ECUADOR CENTRAL (Ala Izquierda · Figura Central · Ala Derecha) */}
-      <div
-        className={`grid grid-cols-[1fr_auto_1fr] items-stretch w-full flex-1 min-h-0 ${
-          isHighDensity ? 'gap-3 lg:gap-6 xl:gap-8' : 'gap-5 lg:gap-10 xl:gap-14'
-        }`}
-      >
-        {/* Ala Izquierda */}
-        {isHighDensity ? (
-          <div className="grid grid-cols-2 content-evenly gap-y-2.5 lg:gap-y-3.5 xl:gap-y-4 gap-x-3 lg:gap-x-4 items-center justify-items-end w-full h-full">
-            {leftItems.map(({ item, globalIndex }, i) => {
-              const rowIdx = Math.floor(i / 2);
-              const curve = rowIdx === 1 ? '-translate-x-1 lg:-translate-x-2' : 'translate-x-1 lg:translate-x-2';
-              return renderButton(item, globalIndex, curve);
-            })}
-          </div>
-        ) : (
-          <div className="flex flex-col justify-evenly items-end gap-3 lg:gap-5 xl:gap-6 w-full h-full">
-            {leftItems.map(({ item, globalIndex }, i) => {
-              let curveClass = '';
-              if (leftItems.length === 4) {
-                curveClass =
-                  i === 0 || i === 3
-                    ? 'translate-x-5 lg:translate-x-10'
-                    : '-translate-x-2 lg:-translate-x-4';
-              } else if (leftItems.length === 3) {
-                curveClass =
-                  i === 1
-                    ? '-translate-x-2 lg:-translate-x-5 xl:-translate-x-8'
-                    : 'translate-x-5 lg:translate-x-10 xl:translate-x-14';
-              } else if (leftItems.length === 2) {
-                curveClass = 'translate-x-4 lg:translate-x-8';
-              }
-              return renderButton(item, globalIndex, curveClass);
-            })}
-          </div>
-        )}
-
-        {/* Figura Central */}
-        <div className="flex flex-col items-center justify-center self-center px-1 sm:px-3 shrink-0">
-          {centerNode}
-        </div>
-
-        {/* Ala Derecha */}
-        {isHighDensity ? (
-          <div className="grid grid-cols-2 content-evenly gap-y-2.5 lg:gap-y-3.5 xl:gap-y-4 gap-x-3 lg:gap-x-4 items-center justify-items-start w-full h-full">
-            {rightItems.map(({ item, globalIndex }, i) => {
-              const rowIdx = Math.floor(i / 2);
-              const curve = rowIdx === 1 ? 'translate-x-1 lg:translate-x-2' : '-translate-x-1 lg:-translate-x-2';
-              return renderButton(item, globalIndex, curve);
-            })}
-          </div>
-        ) : (
-          <div className="flex flex-col justify-evenly items-start gap-3 lg:gap-5 xl:gap-6 w-full h-full">
-            {rightItems.map(({ item, globalIndex }, i) => {
-              let curveClass = '';
-              if (rightItems.length === 4) {
-                curveClass =
-                  i === 0 || i === 3
-                    ? '-translate-x-5 lg:-translate-x-10'
-                    : 'translate-x-2 lg:translate-x-4';
-              } else if (rightItems.length === 3) {
-                curveClass =
-                  i === 1
-                    ? 'translate-x-2 lg:translate-x-5 xl:translate-x-8'
-                    : '-translate-x-5 lg:-translate-x-10 xl:-translate-x-14';
-              } else if (rightItems.length === 2) {
-                curveClass = '-translate-x-4 lg:-translate-x-8';
-              }
-              return renderButton(item, globalIndex, curveClass);
-            })}
-          </div>
-        )}
-      </div>
-
-      {/* ZONA 3: ARCO INFERIOR */}
-      {renderBottomZone()}
+    <div className={`ddc-speech-bubble ${pointerClass} px-5 sm:px-6 py-4 text-center max-w-md ${className}`}>
+      <p className="text-sm sm:text-base lg:text-[17px] font-bold leading-snug">
+        <span style={{ color: 'var(--ddc-bubble-step)' }}>{paso}</span>
+        <span className="mx-1.5" style={{ color: 'var(--ddc-bubble-text)' }}>•</span>
+        <span style={{ color: 'var(--ddc-bubble-text)' }}>{mensaje}</span>
+      </p>
     </div>
   );
 }
 
 /**
- * Versión compacta del botón píldora 3D para la cinta interactiva «Volver a:»,
- * conservando el color exacto, el medallón circular blanco izquierdo y el relieve 3D.
+ * Barra superior interna del contenedor protagonista:
+ * - Izquierda (Vistas 2, 3 y 4): "Volver a:" + píldoras con el color exacto de cada selección.
+ * - Derecha (Vistas 1, 2, 3 y 4): Pestaña superior integrada ("1- Ofertas educativas", etc.).
  */
-function MiniPillButton3D({ label, badge, themeClasses, onClick, title, isCurrent }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      title={title}
-      aria-current={isCurrent ? 'step' : undefined}
-      className={`group relative inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border-b-[4px] text-white shadow-md hover:shadow-lg active:translate-y-[1px] transition-all duration-150 cursor-pointer select-none focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 ${themeClasses}`}
-    >
-      <span
-        aria-hidden="true"
-        className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/25 border-2 border-white/60 flex items-center justify-center shrink-0 text-white font-black shadow-inner group-hover:scale-105 transition-transform"
-      >
-        {badge}
-      </span>
-      <span className="text-xs sm:text-sm font-black text-white text-left leading-tight tracking-tight drop-shadow-xs">
-        {label}
-      </span>
-    </button>
-  );
-}
-
-/**
- * Encabezado superior con barra azul limpia y cinta interactiva «Volver a:» con botones 3D.
- */
-function BreadcrumbBar({
-  vistaTitulo,
+function StageTopBar({
+  pasoTitulo,
   ofertaSeleccionada,
-  ofertaObj,
+  ofertaColor,
   asignaturaSeleccionada,
-  asignaturaThemeClasses,
+  asignaturaColor,
   gradoSeleccionado,
-  gradoThemeClasses,
+  gradoColor,
   onGoVista1,
   onGoVista2,
   onGoVista3
 }) {
-  const enVistaInicial = !ofertaSeleccionada;
-  const pasoNumero = !ofertaSeleccionada ? '1' : !asignaturaSeleccionada ? '2' : !gradoSeleccionado ? '3' : '4';
-
-  const textoGuiaPaso = !ofertaSeleccionada
-    ? 'Paso 1 de 4 · Seleccione una oferta educativa para consultar sus asignaturas'
-    : !asignaturaSeleccionada
-      ? 'Paso 2 de 4 · Seleccione la asignatura o área curricular'
-      : !gradoSeleccionado
-        ? 'Paso 3 de 4 · Seleccione el grado, nivel o subárea'
-        : 'Paso 4 de 4 · Descargue los archivos curriculares oficiales';
+  const mostrarVolverA = Boolean(ofertaSeleccionada);
 
   return (
-    <div className="sticky top-0 z-30 bg-white">
-      {/* Parte 1: Barra Azul Superior limpia */}
-      <div className="bg-gradient-to-r from-[#003B71] via-[#017EC1] to-[#0267a0] px-4 py-2.5 sm:px-6 sm:py-3.5 text-white border-b-2 border-amber-500 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
-        <div className="flex items-center gap-3">
-          <span className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#003B71] border border-white/30 text-amber-300 text-sm sm:text-base font-black shrink-0 shadow-xs">
-            {pasoNumero}
-          </span>
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-white">
-            {vistaTitulo}
-          </h2>
-        </div>
+    <div className="flex flex-wrap-reverse sm:flex-nowrap items-start justify-between gap-2 px-4 sm:px-6 lg:px-8 pb-2 shrink-0">
+      {/* Izquierda: Migas de pan "Volver a:" */}
+      <div className="pt-3 flex flex-wrap items-center gap-2 min-h-[40px]">
+        {mostrarVolverA && (
+          <nav aria-label="Ruta de navegación" className="flex flex-wrap items-center gap-2">
+            <span className="text-sm sm:text-base font-extrabold text-[#0099A8] dark:text-sky-400 mr-0.5 select-none">
+              Volver a:
+            </span>
 
-        <span className="text-blue-100 font-semibold text-xs sm:text-sm lg:text-base">
-          {textoGuiaPaso}
-        </span>
+            {ofertaSeleccionada && (
+              <button
+                type="button"
+                onClick={onGoVista1}
+                style={{ backgroundColor: ofertaColor }}
+                className="px-3.5 sm:px-4 py-1 rounded-full text-white text-xs sm:text-sm font-bold shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                title={`Volver a Ofertas educativas (${ofertaSeleccionada})`}
+              >
+                {ofertaSeleccionada}
+              </button>
+            )}
+
+            {asignaturaSeleccionada && (
+              <button
+                type="button"
+                onClick={onGoVista2}
+                style={{ backgroundColor: asignaturaColor }}
+                className="px-3.5 sm:px-4 py-1 rounded-full text-white text-xs sm:text-sm font-bold shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                title={`Volver a Asignaturas (${asignaturaSeleccionada})`}
+              >
+                {asignaturaSeleccionada}
+              </button>
+            )}
+
+            {gradoSeleccionado && (
+              <button
+                type="button"
+                onClick={onGoVista3}
+                style={{ backgroundColor: gradoColor }}
+                className="px-3.5 sm:px-4 py-1 rounded-full text-white text-xs sm:text-sm font-bold shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                title={`Volver a Grados (${gradoSeleccionado})`}
+              >
+                {gradoSeleccionado}
+              </button>
+            )}
+          </nav>
+        )}
       </div>
 
-      {/* Parte 2: Cinta Interactiva «Volver a:» con Botones Píldora 3D (Vistas 2, 3 y 4) */}
-      {!enVistaInicial && (
-        <nav
-          aria-label="Ruta de navegación curricular"
-          className="bg-slate-50/90 border-b border-slate-200 px-4 py-2 sm:px-6 sm:py-2.5 flex flex-wrap items-center gap-2.5 shadow-2xs"
-        >
-          {/* Etiqueta Volver a: */}
-          <span className="text-sm sm:text-base lg:text-lg font-black text-slate-900 tracking-tight">
-            Volver a:
-          </span>
-
-          {/* Botón 3D 1 — Oferta Seleccionada (Vistas 2, 3 y 4) */}
-          {ofertaSeleccionada && (
-            <MiniPillButton3D
-              label={ofertaSeleccionada}
-              badge={
-                <OfertaIcon
-                  ofertaCodigo={ofertaObj?.ofertaCodigo}
-                  ofertaNombre={ofertaSeleccionada}
-                  className="w-5 h-5 text-white"
-                />
-              }
-              themeClasses={ofertaObj?.themeClasses || BUTTON_3D_THEMES[0].classes}
-              onClick={onGoVista1}
-              isCurrent={!asignaturaSeleccionada}
-              title={`Volver a Ofertas Educativas (${ofertaSeleccionada})`}
-            />
-          )}
-
-          {/* Botón 3D 2 — Asignatura Seleccionada (Vistas 3 y 4) */}
-          {asignaturaSeleccionada && (
-            <MiniPillButton3D
-              label={asignaturaSeleccionada}
-              badge={<AsignaturaIcon asignatura={asignaturaSeleccionada} className="w-5 h-5 text-white" />}
-              themeClasses={asignaturaThemeClasses}
-              onClick={onGoVista2}
-              isCurrent={Boolean(asignaturaSeleccionada && !gradoSeleccionado)}
-              title={`Volver a Asignaturas (${asignaturaSeleccionada})`}
-            />
-          )}
-
-          {/* Botón 3D 3 — Grado Seleccionado (Vista 4) */}
-          {gradoSeleccionado && (
-            <MiniPillButton3D
-              label={gradoSeleccionado}
-              badge={
-                <span className="text-xs sm:text-sm font-black tracking-tight leading-none">
-                  {obtenerInsigniaGrado(gradoSeleccionado)}
-                </span>
-              }
-              themeClasses={gradoThemeClasses}
-              onClick={onGoVista3}
-              isCurrent={Boolean(gradoSeleccionado)}
-              title={`Volver a Grado (${gradoSeleccionado})`}
-            />
-          )}
-        </nav>
-      )}
+      {/* Derecha: Pestaña superior integrada al borde superior del contenedor */}
+      <h2 className="ddc-step-tab px-6 sm:px-8 py-2 sm:py-2.5 text-white font-bold text-sm sm:text-base lg:text-lg tracking-tight shrink-0 ml-auto select-none">
+        {pasoTitulo}
+      </h2>
     </div>
   );
 }
@@ -587,28 +221,7 @@ export function GeneralTable({
   const [asignaturaSeleccionada, setAsignaturaSeleccionada] = useState(null);
   const [gradoSeleccionado, setGradoSeleccionado] = useState(null);
 
-  // Detector reactivo de relación de aspecto (Alto > Ancho = Portrait vs Ancho >= Alto = Landscape)
-  const [viewportSize, setViewportSize] = useState(() => ({
-    width: typeof window !== 'undefined' ? window.innerWidth : 1280,
-    height: typeof window !== 'undefined' ? window.innerHeight : 800
-  }));
-
-  useEffect(() => {
-    const handleResize = () => {
-      setViewportSize({
-        width: window.innerWidth,
-        height: window.innerHeight
-      });
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const isPortrait = viewportSize.height > viewportSize.width;
-  const isCompactLandscape = !isPortrait && viewportSize.width < 1000;
-  const useOrbitalLandscape = !isPortrait && !isCompactLandscape;
-
-  // Reiniciar a la Vista 1 cuando el usuario presiona "Inicio" en el Header (cambia resetKey)
+  // Reiniciar a la Vista 1 cuando el usuario hace clic en el Header (cambia resetKey)
   useEffect(() => {
     if (resetKey > 0) {
       setOfertaSeleccionada(null);
@@ -617,7 +230,7 @@ export function GeneralTable({
     }
   }, [resetKey]);
 
-  // Navegación hacia atrás de un nivel (botón Volver y tecla Escape)
+  // Navegación hacia atrás con tecla Escape
   const handleStepBack = () => {
     if (gradoSeleccionado) {
       setGradoSeleccionado(null);
@@ -673,7 +286,7 @@ export function GeneralTable({
     return Array.from(setAsig).sort((a, b) => a.localeCompare(b, 'es'));
   }, [planes, ofertaSeleccionada]);
 
-  // 3. Grados únicos de la Oferta + Asignatura seleccionadas (ordenados con ordenarGrados)
+  // 3. Grados únicos de la Oferta + Asignatura seleccionadas
   const gradosDisponibles = useMemo(() => {
     if (!ofertaSeleccionada || !asignaturaSeleccionada) return [];
     const setGrados = new Set();
@@ -689,32 +302,27 @@ export function GeneralTable({
     return Array.from(setGrados).sort(ordenarGrados);
   }, [planes, ofertaSeleccionada, asignaturaSeleccionada]);
 
-  // 4. Colores exactos (themeClasses) de los botones elegidos para la cinta «Volver a:»
-  const ofertaActivaObj = useMemo(() => {
-    if (!ofertaSeleccionada) return null;
+  // 4. Colores exactos de las selecciones activas
+  const ofertaColor = useMemo(() => {
+    if (!ofertaSeleccionada) return PALETA_DINAMICA[0];
     const idx = ofertasDisponibles.findIndex((o) => o.ofertaNombre === ofertaSeleccionada);
     const item = idx !== -1 ? ofertasDisponibles[idx] : null;
-    return {
-      ofertaNombre: ofertaSeleccionada,
-      ofertaCodigo: item?.ofertaCodigo || '',
-      ofertaBadgeColor: item?.ofertaBadgeColor || '',
-      themeClasses: obtenerTemaPorIndice(idx !== -1 ? idx : 0, item?.ofertaBadgeColor)
-    };
+    return obtenerColorOferta(item?.ofertaCodigo, idx !== -1 ? idx : 0);
   }, [ofertaSeleccionada, ofertasDisponibles]);
 
-  const asignaturaThemeClasses = useMemo(() => {
-    if (!asignaturaSeleccionada) return BUTTON_3D_THEMES[0].classes;
+  const asignaturaColor = useMemo(() => {
+    if (!asignaturaSeleccionada) return PALETA_DINAMICA[0];
     const idx = asignaturasDisponibles.indexOf(asignaturaSeleccionada);
-    return obtenerTemaPorIndice(idx !== -1 ? idx : 0);
+    return obtenerColorDinamico(idx !== -1 ? idx : 0);
   }, [asignaturaSeleccionada, asignaturasDisponibles]);
 
-  const gradoThemeClasses = useMemo(() => {
-    if (!gradoSeleccionado) return BUTTON_3D_THEMES[0].classes;
+  const gradoColor = useMemo(() => {
+    if (!gradoSeleccionado) return PALETA_DINAMICA[0];
     const idx = gradosDisponibles.indexOf(gradoSeleccionado);
-    return obtenerTemaPorIndice(idx !== -1 ? idx : 0);
+    return obtenerColorDinamico(idx !== -1 ? idx : 0);
   }, [gradoSeleccionado, gradosDisponibles]);
 
-  // 5. Registro curricular activo en la Vista 4 (Contenido)
+  // 5. Registro curricular activo en Vista 4 (Contenido)
   const planeamientoActivo = useMemo(() => {
     if (!ofertaSeleccionada || !asignaturaSeleccionada || !gradoSeleccionado) return null;
     const coincidencias = planes.filter(
@@ -735,14 +343,13 @@ export function GeneralTable({
     };
   }, [planes, ofertaSeleccionada, asignaturaSeleccionada, gradoSeleccionado]);
 
-  // Título exacto por vista
-  const vistaTitulo = !ofertaSeleccionada
-    ? 'Ofertas Educativas'
+  const pasoTitulo = !ofertaSeleccionada
+    ? '1- Ofertas educativas'
     : !asignaturaSeleccionada
-      ? 'Asignaturas'
+      ? '2- Asignatura'
       : !gradoSeleccionado
-        ? 'Grado'
-        : 'Contenido';
+        ? '3- Grado'
+        : '4- Contenido';
 
   const handleGoVista1 = () => {
     setOfertaSeleccionada(null);
@@ -762,25 +369,21 @@ export function GeneralTable({
   // Estado vacío si no hay planeamientos cargados
   if (!Array.isArray(planes) || planes.length === 0) {
     return (
-      <section
-        data-orientation={isPortrait ? 'portrait' : 'landscape'}
-        className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex-1 min-h-0 flex flex-col"
-      >
-        <BreadcrumbBar
-          vistaTitulo={vistaTitulo}
+      <section className="ddc-bevel-stage rounded-[26px] overflow-hidden flex-1 min-h-0 flex flex-col">
+        <StageTopBar
+          pasoTitulo={pasoTitulo}
           ofertaSeleccionada={null}
-          ofertaObj={null}
+          ofertaColor={ofertaColor}
           asignaturaSeleccionada={null}
-          asignaturaThemeClasses=""
+          asignaturaColor={asignaturaColor}
           gradoSeleccionado={null}
-          gradoThemeClasses=""
+          gradoColor={gradoColor}
           onGoVista1={handleGoVista1}
           onGoVista2={handleGoVista2}
           onGoVista3={handleGoVista3}
-          onStepBack={handleStepBack}
         />
-        <div className="p-12 text-center bg-white flex-1 flex items-center justify-center">
-          <p className="text-base sm:text-lg font-bold text-slate-600">
+        <div className="p-12 text-center flex-1 flex items-center justify-center">
+          <p className="text-base sm:text-lg font-bold text-slate-600 dark:text-slate-300">
             No hay planeamientos curriculares disponibles en este momento.
           </p>
         </div>
@@ -789,254 +392,173 @@ export function GeneralTable({
   }
 
   // ============================================================================
-  // VISTA 1: OFERTAS EDUCATIVAS (/assets/images/profe.png + 7 ofertas en órbita)
+  // VISTA 1: 1- Ofertas educativas (Lista vertical izquierda + Globo y libro.png derecha)
   // ============================================================================
-  const renderVistaOfertas = () => {
-    const seleccionarOferta = (nombre) => {
-      setOfertaSeleccionada(nombre);
-      setAsignaturaSeleccionada(null);
-      setGradoSeleccionado(null);
-    };
-
-    // Disposición Vertical (Alto > Ancho o pantalla < 1000px): Ilustración arriba y lista ordenada debajo
-    if (!useOrbitalLandscape) {
-      return (
-        <div className="p-5 sm:p-8 bg-white flex-1 min-h-0 overflow-y-auto flex flex-col items-center justify-start">
-          <div className="flex flex-col items-center mb-6">
-            <img
-              src="/assets/images/profe.png"
-              alt="Docente guía de Ofertas Educativas"
-              style={{ width: 'clamp(190px, 44vw, 300px)' }}
-              className="h-auto object-contain select-none mx-auto mix-blend-multiply"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-4xl justify-items-center">
-            {ofertasDisponibles.map((item, idx) => (
-              <PillButton3D
+  const renderVistaOfertas = () => (
+    <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-6 flex items-center">
+      <div className="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        {/* Columna izquierda: 7 botones rectangulares con franja lateral izquierda */}
+        <div className="lg:col-span-6 flex flex-col gap-3">
+          {ofertasDisponibles.map((item, idx) => {
+            const bgColor = obtenerColorOferta(item.ofertaCodigo, idx);
+            return (
+              <button
                 key={item.ofertaNombre}
-                label={item.ofertaNombre}
-                badge={
+                type="button"
+                onClick={() => {
+                  setOfertaSeleccionada(item.ofertaNombre);
+                  setAsignaturaSeleccionada(null);
+                  setGradoSeleccionado(null);
+                }}
+                style={{ backgroundColor: bgColor }}
+                className="group w-full flex items-stretch rounded-lg overflow-hidden text-white shadow-sm hover:shadow-md hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-400"
+              >
+                <span
+                  aria-hidden="true"
+                  className="ddc-oferta-rail w-14 sm:w-16 flex items-center justify-center shrink-0 py-3"
+                >
                   <OfertaIcon
                     ofertaCodigo={item.ofertaCodigo}
                     ofertaNombre={item.ofertaNombre}
-                    className="w-7 h-7 sm:w-8 sm:h-8 text-white"
+                    className="w-6 h-6 sm:w-7 sm:h-7 text-white group-hover:scale-110 transition-transform"
                   />
-                }
-                themeClasses={obtenerTemaPorIndice(idx, item.ofertaBadgeColor)}
-                onClick={() => seleccionarOferta(item.ofertaNombre)}
-              />
-            ))}
-          </div>
-        </div>
-      );
-    }
-
-    // Disposición Horizontal Panorámica (Ancho >= Alto y >= 1000px): Escenario Orbital CSS Flow (Cero superposición garantizado)
-    return (
-      <div className="px-3 py-2 sm:px-5 sm:py-3 bg-white flex-1 min-h-0 flex flex-col items-center justify-center">
-        <OrbitalFlowStage
-          items={ofertasDisponibles}
-          density="normal"
-          centerNode={
-            <img
-              src="/assets/images/profe.png"
-              alt="Docente guía de Ofertas Educativas"
-              style={{ width: 'clamp(210px, 20vw, 330px)' }}
-              className="max-h-[38vh] h-auto object-contain select-none mx-auto mix-blend-multiply"
-            />
-          }
-          renderButton={(item, idx, curveClass) => (
-            <PillButton3D
-              key={item.ofertaNombre}
-              label={item.ofertaNombre}
-              badge={
-                <OfertaIcon
-                  ofertaCodigo={item.ofertaCodigo}
-                  ofertaNombre={item.ofertaNombre}
-                  className="w-7 h-7 sm:w-8 sm:h-8 text-white"
-                />
-              }
-              themeClasses={obtenerTemaPorIndice(idx, item.ofertaBadgeColor)}
-              onClick={() => seleccionarOferta(item.ofertaNombre)}
-              density="normal"
-              className={curveClass}
-            />
-          )}
-        />
-      </div>
-    );
-  };
-
-  // ============================================================================
-  // VISTA 2: ASIGNATURAS (/assets/images/bolso.png limpio + asignaturas en órbita 360°)
-  // ============================================================================
-  const renderVistaAsignaturas = () => {
-    const seleccionarAsignatura = (asig) => {
-      setAsignaturaSeleccionada(asig);
-      setGradoSeleccionado(null);
-    };
-
-    // Disposición Vertical (Alto > Ancho o pantalla < 1000px): Bolso arriba y botones ordenados debajo
-    if (!useOrbitalLandscape) {
-      return (
-        <div className="p-5 sm:p-8 bg-white flex-1 min-h-0 overflow-y-auto flex flex-col items-center justify-start">
-          <div className="flex flex-col items-center mb-6">
-            <img
-              src="/assets/images/bolso.png"
-              alt="Bolso escolar de Asignaturas"
-              style={{ width: 'clamp(180px, 42vw, 280px)' }}
-              className="h-auto object-contain select-none mx-auto mix-blend-multiply"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-4xl justify-items-center">
-            {asignaturasDisponibles.map((asig, idx) => (
-              <PillButton3D
-                key={asig}
-                label={asig}
-                badge={<AsignaturaIcon asignatura={asig} className="w-7 h-7 sm:w-8 sm:h-8 text-white" />}
-                themeClasses={obtenerTemaPorIndice(idx)}
-                onClick={() => seleccionarAsignatura(asig)}
-              />
-            ))}
-          </div>
-        </div>
-      );
-    }
-
-    // Disposición Horizontal Panorámica (Ancho >= Alto y >= 1000px): Escenario Orbital CSS Flow de 360° alrededor del bolso (Cero colisiones físicas, soporta 11, 13 o 21+ asignaturas)
-    const totalAsignaturas = asignaturasDisponibles.length;
-    const density = totalAsignaturas >= 15 ? 'high' : totalAsignaturas >= 9 ? 'medium' : 'normal';
-    const widthBolsoCentral =
-      density === 'high'
-        ? 'clamp(155px, 14vw, 220px)'
-        : density === 'medium'
-          ? 'clamp(185px, 17vw, 265px)'
-          : 'clamp(215px, 20vw, 320px)';
-    const iconSizeClass =
-      density === 'high'
-        ? 'w-5 h-5 text-white'
-        : density === 'medium'
-          ? 'w-6 h-6 text-white'
-          : 'w-7 h-7 sm:w-8 sm:h-8 text-white';
-
-    return (
-      <div className="px-3 py-2 sm:px-5 sm:py-3 bg-white flex-1 min-h-0 flex flex-col items-center justify-center">
-        <OrbitalFlowStage
-          items={asignaturasDisponibles}
-          density={density}
-          centerNode={
-            <img
-              src="/assets/images/bolso.png"
-              alt="Bolso escolar de Asignaturas"
-              style={{ width: widthBolsoCentral }}
-              className="max-h-[30vh] h-auto object-contain select-none mx-auto mix-blend-multiply"
-            />
-          }
-          renderButton={(asig, idx, curveClass) => (
-            <PillButton3D
-              key={asig}
-              label={asig}
-              badge={<AsignaturaIcon asignatura={asig} className={iconSizeClass} />}
-              themeClasses={obtenerTemaPorIndice(idx)}
-              onClick={() => seleccionarAsignatura(asig)}
-              density={density}
-              className={curveClass}
-            />
-          )}
-        />
-      </div>
-    );
-  };
-
-  // ============================================================================
-  // VISTA 3: GRADO (/assets/images/cuaderno.png con asignatura impresa en portada)
-  // ============================================================================
-  const renderVistaGrado = () => {
-    const renderCuaderno = (widthClamp) => (
-      <div
-        className="relative aspect-square max-h-[36vh] flex items-center justify-center select-none"
-        style={{ width: widthClamp }}
-      >
-        <img
-          src="/assets/images/cuaderno.png"
-          alt={`Cuaderno de ${asignaturaSeleccionada}`}
-          className="w-full h-full object-contain select-none mx-auto mix-blend-multiply block"
-        />
-        <span
-          style={{
-            fontSize: obtenerFontSizeCuaderno(asignaturaSeleccionada || ''),
-            wordBreak: 'normal',
-            overflowWrap: 'normal',
-            hyphens: 'none'
-          }}
-          className="pointer-events-none absolute left-[54%] top-[52%] -translate-x-1/2 -translate-y-1/2 w-[56%] text-center font-black uppercase text-slate-900 leading-tight tracking-tight"
-        >
-          {asignaturaSeleccionada}
-        </span>
-      </div>
-    );
-
-    // Disposición Vertical (Alto > Ancho o pantalla < 1000px): Cuaderno arriba y grados ordenados debajo
-    if (!useOrbitalLandscape) {
-      return (
-        <div className="p-5 sm:p-8 bg-white flex-1 min-h-0 overflow-y-auto flex flex-col items-center justify-start">
-          <div className="flex flex-col items-center mb-6">
-            {renderCuaderno('clamp(240px, 52vw, 350px)')}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-4xl justify-items-center">
-            {gradosDisponibles.map((grado, idx) => (
-              <PillButton3D
-                key={grado}
-                label={grado}
-                badge={
-                  <span className="text-base sm:text-lg font-black tracking-tight leading-none">
-                    {obtenerInsigniaGrado(grado)}
-                  </span>
-                }
-                themeClasses={obtenerTemaPorIndice(idx)}
-                onClick={() => setGradoSeleccionado(grado)}
-              />
-            ))}
-          </div>
-        </div>
-      );
-    }
-
-    // Disposición Horizontal Panorámica (Ancho >= Alto y >= 1000px): Escenario Orbital CSS Flow alrededor del cuaderno (Cero superposición garantizado)
-    const totalGrados = gradosDisponibles.length;
-    const density = totalGrados >= 15 ? 'high' : totalGrados >= 9 ? 'medium' : 'normal';
-
-    return (
-      <div className="px-3 py-2 sm:px-5 sm:py-3 bg-white flex-1 min-h-0 flex flex-col items-center justify-center">
-        <OrbitalFlowStage
-          items={gradosDisponibles}
-          density={density}
-          centerNode={renderCuaderno('clamp(230px, 22vw, 350px)')}
-          renderButton={(grado, idx, curveClass) => (
-            <PillButton3D
-              key={grado}
-              label={grado}
-              badge={
-                <span className="text-base sm:text-lg font-black tracking-tight leading-none">
-                  {obtenerInsigniaGrado(grado)}
                 </span>
-              }
-              themeClasses={obtenerTemaPorIndice(idx)}
-              onClick={() => setGradoSeleccionado(grado)}
-              density={density}
-              className={curveClass}
-            />
-          )}
-        />
+                <span className="flex-1 px-4 sm:px-5 py-3 flex items-center text-sm sm:text-base font-bold leading-snug tracking-tight">
+                  {item.ofertaNombre}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Columna derecha: Globo de diálogo + personaje libro.png */}
+        <div className="lg:col-span-6 flex flex-col items-center justify-center gap-6">
+          <SpeechBubble
+            paso="Paso 1 de 4"
+            mensaje="Seleccione una oferta educativa para consultar sus asignaturas"
+            pointer="bottom-right"
+          />
+          <img
+            src="/assets/images/libro.png"
+            alt="Personaje guía de Ofertas Educativas"
+            className="w-44 sm:w-56 lg:w-64 h-auto object-contain select-none"
+          />
+        </div>
       </div>
-    );
-  };
+    </div>
+  );
 
   // ============================================================================
-  // VISTA 4: CONTENIDO (+60% escala: Tabla CONTENIDO DESCARGABLE + «Descargar todo»)
+  // VISTA 2: 2- Asignatura (Grilla 2 cols izquierda + Globo y libro.png derecha)
+  // ============================================================================
+  const renderVistaAsignaturas = () => (
+    <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-8 lg:px-10 py-3 sm:py-5">
+      <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        {/* Columna izquierda: Grilla de 2 columnas con tarjetas gris-celeste y cuadro de color */}
+        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {asignaturasDisponibles.map((asig, idx) => {
+            const color = obtenerColorDinamico(idx);
+            return (
+              <button
+                key={asig}
+                type="button"
+                onClick={() => {
+                  setAsignaturaSeleccionada(asig);
+                  setGradoSeleccionado(null);
+                }}
+                style={{ backgroundColor: 'var(--ddc-asig-bg)' }}
+                className="group w-full flex items-center rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-all cursor-pointer text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-400"
+              >
+                <span
+                  aria-hidden="true"
+                  style={{ backgroundColor: color }}
+                  className="w-12 sm:w-13 self-stretch min-h-[48px] flex items-center justify-center shrink-0 text-white"
+                >
+                  <AsignaturaIcon
+                    asignatura={asig}
+                    className="w-6 h-6 text-white group-hover:scale-110 transition-transform"
+                  />
+                </span>
+                <span
+                  style={{ color: 'var(--ddc-asig-text)' }}
+                  className="flex-1 px-3.5 py-2.5 text-sm sm:text-[15px] font-bold leading-tight break-words"
+                >
+                  {asig}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Columna derecha: Globo de diálogo + personaje libro.png */}
+        <div className="lg:col-span-4 flex flex-col items-center justify-center gap-6 lg:sticky lg:top-4 pt-2">
+          <SpeechBubble
+            paso="Paso 2 de 4"
+            mensaje="Seleccione la asignatura o área curricular"
+            pointer="bottom-right"
+          />
+          <img
+            src="/assets/images/libro.png"
+            alt="Personaje guía de Asignaturas"
+            className="w-40 sm:w-48 lg:w-56 h-auto object-contain select-none"
+          />
+        </div>
+      </div>
+    </div>
+  );
+
+  // ============================================================================
+  // VISTA 3: 3- Grado (Botones horizontales arriba + libro.png y globo abajo)
+  // ============================================================================
+  const renderVistaGrado = () => (
+    <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-8 flex flex-col justify-between gap-8">
+      {/* Fila horizontal centrada de botones de grado */}
+      <div className="w-full max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 pt-2">
+        {gradosDisponibles.map((grado, idx) => {
+          const color = obtenerColorDinamico(idx);
+          return (
+            <button
+              key={grado}
+              type="button"
+              onClick={() => setGradoSeleccionado(grado)}
+              style={{ borderColor: color }}
+              className="group inline-flex items-stretch rounded-md border-2 overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-400"
+            >
+              <span
+                style={{ color }}
+                className="bg-white dark:bg-[#0F172A] px-3 py-2 flex items-center justify-center font-black text-base sm:text-lg min-w-[44px]"
+              >
+                {obtenerInsigniaGrado(grado)}
+              </span>
+              <span
+                style={{ backgroundColor: color }}
+                className="px-4 py-2 text-white font-bold text-sm sm:text-base flex items-center"
+              >
+                {grado}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Zona inferior: libro.png a la izquierda + globo a la derecha */}
+      <div className="w-full max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8 pb-4">
+        <img
+          src="/assets/images/libro.png"
+          alt="Personaje guía de Grado"
+          className="w-44 sm:w-52 lg:w-60 h-auto object-contain select-none shrink-0"
+        />
+        <SpeechBubble
+          paso="Paso 3 de 4"
+          mensaje="Seleccione el grado, nivel o subárea"
+          pointer="left"
+        />
+      </div>
+    </div>
+  );
+
+  // ============================================================================
+  // VISTA 4: 4- Contenido (Tabla con color dinámico del grado + Globo, libro.png y Descargar todo)
   // ============================================================================
   const renderVistaContenido = () => {
     const doc = planeamientoActivo;
@@ -1058,173 +580,134 @@ export function GeneralTable({
         .replace(/\b\w/g, (l) => l.toUpperCase());
     };
 
-    const obtenerEstiloTipoArchivo = (tipo = 'PDF') => {
-      const t = String(tipo).toUpperCase();
-      if (t === 'DOCX' || t === 'DOC') {
-        return {
-          iconoBox: 'bg-blue-50 border-blue-200 text-[#017EC1]',
-          boton: 'bg-blue-50 hover:bg-blue-100 text-[#003B71] border-blue-300',
-          iconoDescarga: 'text-[#017EC1]'
-        };
-      }
-      if (t === 'PDF') {
-        return {
-          iconoBox: 'bg-rose-50 border-rose-200 text-rose-700',
-          boton: 'bg-amber-50 hover:bg-amber-100 text-amber-950 border-amber-300',
-          iconoDescarga: 'text-amber-800'
-        };
-      }
-      return {
-        iconoBox: 'bg-blue-50 border-blue-200 text-[#017EC1]',
-        boton: 'bg-amber-50 hover:bg-amber-100 text-amber-950 border-amber-300',
-        iconoDescarga: 'text-amber-800'
-      };
-    };
-
     return (
-      <div className="p-4 sm:p-6 lg:p-7 bg-white flex-1 min-h-0 overflow-y-auto flex flex-col items-center">
-        {/* Tabla limpia centrada con cabecera fija CONTENIDO DESCARGABLE y cuerpo con scroll interno (+60% escala) */}
-        <div
-          data-contenido-table-card="true"
-          className="max-w-5xl w-full mx-auto min-h-0 flex flex-col rounded-2xl border-2 border-[#017EC1]/35 overflow-hidden shadow-md bg-white"
-        >
-          <div data-contenido-table-scroll="true" className="flex-1 min-h-0 overflow-y-auto">
-            <table className="w-full text-left border-collapse">
-              <thead className="sticky top-0 z-10">
-                <tr className="bg-gradient-to-r from-[#003B71] to-[#017EC1] text-white shadow-xs">
-                  <th
-                    scope="col"
-                    className="py-3.5 sm:py-4 px-6 text-base sm:text-xl lg:text-2xl font-black uppercase tracking-wide"
-                  >
-                    CONTENIDO DESCARGABLE
-                  </th>
-                  <th
-                    scope="col"
-                    className="py-3.5 sm:py-4 px-6 text-right text-base sm:text-xl font-black uppercase tracking-wide"
-                  >
-                    <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/15 border border-white/30 text-amber-300 text-xs sm:text-sm font-extrabold tracking-normal normal-case">
-                      {archivos.length}{' '}
-                      {archivos.length === 1 ? 'documento disponible' : 'documentos disponibles'}
-                    </span>
-                    <span className="sr-only">
-                      Descargar archivo ({archivos.length} {archivos.length === 1 ? 'archivo disponible' : 'archivos disponibles'})
-                    </span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
+      <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-8 lg:px-10 py-3 sm:py-5">
+        <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Columna izquierda: Tabla CONTENIDO DESCARGABLE con color dinámico del grado */}
+          <div className="lg:col-span-8 flex flex-col min-w-0">
+            <div data-contenido-table-card="true" className="w-full flex flex-col">
+              {/* Encabezado de tabla en el color dinámico del grado seleccionado */}
+              <div
+                style={{ backgroundColor: gradoColor }}
+                className="rounded-lg px-4 sm:px-6 py-3 text-white flex items-center justify-between gap-3 shadow-sm"
+              >
+                <span className="text-sm sm:text-base font-black uppercase tracking-wide">
+                  CONTENIDO DESCARGABLE
+                </span>
+                <span className="text-xs sm:text-sm font-bold whitespace-nowrap pl-3 border-l border-white/35">
+                  {archivos.length}{' '}
+                  {archivos.length === 1 ? 'documento disponible' : 'documentos disponibles'}
+                </span>
+              </div>
+
+              {/* Lista de archivos con separador inferior del color del grado */}
+              <div data-contenido-table-scroll="true" className="mt-2 divide-y-0 flex flex-col flex-1 min-h-0 overflow-y-auto">
                 {archivos.length > 0 ? (
                   archivos.map((arch, idx) => {
-                    const tipoDoc = (arch.tipo || 'PDF').toUpperCase();
-                    const estiloTipo = obtenerEstiloTipoArchivo(tipoDoc);
+                    const tipoDoc = (arch.tipo || 'ZIP').toUpperCase();
                     const tituloLegible = formatearNombreEditorial(arch.nombre);
                     return (
-                      <tr
+                      <div
                         key={`${arch.nombre || 'archivo'}-${idx}`}
-                        className="bg-white hover:bg-blue-50/50 transition-colors"
+                        style={{ borderBottomColor: gradoColor }}
+                        className="flex items-center justify-between gap-3 py-3 px-2 border-b-[3px] shadow-[0_3px_4px_-3px_rgba(0,0,0,0.22)] hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
                       >
-                        <td className="py-3.5 sm:py-4 px-5 sm:px-6 align-middle">
-                          <div className="flex items-center gap-4">
-                            <span
-                              className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl border flex items-center justify-center shrink-0 ${estiloTipo.iconoBox}`}
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="text-slate-400 dark:text-slate-500 pr-2 border-r border-slate-300 dark:border-slate-600 shrink-0">
+                            <IconDocument className="w-5 h-5" />
+                          </span>
+                          <div className="min-w-0">
+                            <p
+                              className="text-sm sm:text-base font-bold text-[#00769A] dark:text-sky-300 break-words leading-snug"
+                              title={arch.nombre}
                             >
-                              <IconDocument className="w-6 h-6" />
-                            </span>
-                            <div className="min-w-0">
-                              <p
-                                className="text-base sm:text-lg lg:text-xl font-extrabold text-slate-800 break-words leading-snug"
-                                title={arch.nombre}
-                              >
-                                {tituloLegible}
-                              </p>
-                              <p className="text-xs sm:text-sm text-slate-500 break-all">
-                                {arch.nombre}
-                              </p>
-                            </div>
+                              {tituloLegible}
+                            </p>
                           </div>
-                        </td>
-                        <td className="py-3.5 sm:py-4 px-5 sm:px-6 align-middle text-right whitespace-nowrap">
-                          <button
-                            type="button"
-                            onClick={() => onDownload(doc, arch)}
-                            className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl border-2 font-black text-sm sm:text-base shadow-xs transition-all cursor-pointer ${estiloTipo.boton}`}
-                            title={`Descargar archivo individual: ${arch.nombre} (${arch.tamanoLegible})`}
-                          >
-                            <span>
-                              {tipoDoc} ({arch.tamanoLegible}) ↓
-                            </span>
-                            <IconDownload className={`w-5 h-5 shrink-0 ${estiloTipo.iconoDescarga}`} />
-                          </button>
-                        </td>
-                      </tr>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => onDownload(doc, arch)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#565B64] hover:bg-[#3F444C] dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                          title={`Descargar archivo individual: ${arch.nombre} (${arch.tamanoLegible})`}
+                        >
+                          <span>
+                            {tipoDoc} ({arch.tamanoLegible})
+                          </span>
+                        </button>
+                      </div>
                     );
                   })
                 ) : (
-                  <tr>
-                    <td colSpan={2} className="py-10 px-6 text-center text-base font-semibold text-slate-500">
-                      No se encontraron archivos asociados a este nivel curricular.
-                    </td>
-                  </tr>
+                  <div className="py-10 px-6 text-center text-base font-semibold text-slate-500 dark:text-slate-400">
+                    No se encontraron archivos asociados a este nivel curricular.
+                  </div>
                 )}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* Barra inferior fija (shrink-0) con el botón maestro «Descargar todo» siempre visible al hacer scroll en la tabla (+60% escala) */}
-        {doc && archivos.length > 0 && (
-          <div className="max-w-5xl w-full mx-auto mt-3 sm:mt-4 shrink-0 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white pt-1">
-            <div className="text-sm sm:text-base text-slate-600">
-              {avisoTexto ? (
-                <p role="status" className="font-bold text-[#003B71]">
-                  {avisoTexto}
-                </p>
-              ) : (
-                <span>
-                  Puede descargar cada documento individualmente o todos los documentos de este nivel.
-                </span>
-              )}
+              </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onDownloadAll(doc)}
-              disabled={Boolean(downloadingId)}
-              className="px-7 sm:px-9 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-b from-[#017EC1] to-[#005a8d] hover:from-[#0284c7] hover:to-[#017EC1] border-b-[6px] border-[#003B71] text-white font-black text-base sm:text-lg lg:text-xl shadow-xl active:translate-y-[2px] disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-3.5 cursor-pointer shrink-0"
-              title={`Solicitar la descarga de los ${archivos.length} archivos de ${doc.asignatura} (${doc.grado})`}
-            >
-              <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/20 border-2 border-white/70 flex items-center justify-center shrink-0">
-                <IconDownload className="w-6 h-6 text-white" />
-              </span>
-              <span>
-                {downloadingId === doc.id
-                  ? 'Solicitando descargas...'
-                  : `Descargar todo (${archivos.length})`}
-              </span>
-            </button>
+            {/* Nota inferior de ayuda / estado de descarga */}
+            {doc && archivos.length > 0 && (
+              <div className="mt-5 text-sm sm:text-[15px] font-bold text-[#00769A] dark:text-sky-300">
+                {avisoTexto ? (
+                  <p role="status">{avisoTexto}</p>
+                ) : (
+                  <p>
+                    Puede descargar cada documento individualmente o todos los documentos de este nivel.
+                  </p>
+                )}
+              </div>
+            )}
           </div>
-        )}
+
+          {/* Columna derecha: Globo + libro.png + Botón Descargar todo */}
+          <div className="lg:col-span-4 flex flex-col items-center justify-center gap-5 pt-2">
+            <SpeechBubble
+              paso="Paso 4 de 4"
+              mensaje="Descargue los archivos curriculares oficiales"
+              pointer="bottom-left"
+            />
+            <img
+              src="/assets/images/libro.png"
+              alt="Personaje guía de Contenido Descargable"
+              className="w-40 sm:w-48 lg:w-52 h-auto object-contain select-none"
+            />
+            {doc && archivos.length > 0 && (
+              <button
+                type="button"
+                onClick={() => onDownloadAll(doc)}
+                disabled={Boolean(downloadingId)}
+                className="px-6 py-2.5 rounded-lg bg-[#2277B8] hover:bg-[#1B6399] active:scale-95 text-white font-bold text-sm sm:text-base shadow-md disabled:opacity-50 disabled:cursor-not-allowed transition-all inline-flex items-center gap-2.5 cursor-pointer"
+                title={`Solicitar la descarga de los ${archivos.length} archivos de ${doc.asignatura} (${doc.grado})`}
+              >
+                <IconDownload className="w-5 h-5 text-white shrink-0" />
+                <span>
+                  {downloadingId === doc.id
+                    ? 'Solicitando descargas...'
+                    : `Descargar todo (${archivos.length})`}
+                </span>
+              </button>
+            )}
+          </div>
+        </div>
       </div>
     );
   };
 
   return (
-    <section
-      data-orientation={isPortrait ? 'portrait' : 'landscape'}
-      className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex-1 min-h-0 flex flex-col"
-    >
-      <BreadcrumbBar
-        vistaTitulo={vistaTitulo}
+    <section className="ddc-bevel-stage rounded-[26px] overflow-hidden flex-1 min-h-0 flex flex-col">
+      <StageTopBar
+        pasoTitulo={pasoTitulo}
         ofertaSeleccionada={ofertaSeleccionada}
-        ofertaObj={ofertaActivaObj}
+        ofertaColor={ofertaColor}
         asignaturaSeleccionada={asignaturaSeleccionada}
-        asignaturaThemeClasses={asignaturaThemeClasses}
+        asignaturaColor={asignaturaColor}
         gradoSeleccionado={gradoSeleccionado}
-        gradoThemeClasses={gradoThemeClasses}
+        gradoColor={gradoColor}
         onGoVista1={handleGoVista1}
         onGoVista2={handleGoVista2}
         onGoVista3={handleGoVista3}
-        onStepBack={handleStepBack}
       />
 
       {!ofertaSeleccionada && renderVistaOfertas()}

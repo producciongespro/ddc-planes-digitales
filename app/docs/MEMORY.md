@@ -2,6 +2,11 @@
 Memoria técnica del proyecto en `app/docs/` (Única Fuente de Verdad - SSOT).
 
 ## Estado actual
+- Rediseño UI CSS-First según nueva propuesta de Diseño en rama `ddc-planes-digitales-2.0.1` (27 de noviembre de 2026): implementadas en CSS puro las 4 propuestas de `documentacion/diseño/nueva/` con el personaje oficial `libro.png` (`app/public/assets/images/libro.png`) en las 4 vistas y en `SplashScreen.jsx`:
+  - **App Shell y Modo Claro/Oscuro (WCAG 2.1 AA/AAA):** Marco exterior `#E4ECEE` (claro) / `#0B1220` (oscuro) y contenedor protagonista con efecto **bisel hacia adentro** (`.ddc-bevel-stage`) + pestaña superior derecha integrada (`1- Ofertas educativas`, `2- Asignatura`, `3- Grado`, `4- Contenido`).
+  - **Header (`Header.jsx`):** Banda azul institucional esculpida en CSS con esquinas inferiores redondeadas (clic vuelve a Vista 1), título oficial **`Plantillas de Planeamientos Didácticos`** sin tooltip/hint, eliminado el botón `Inicio`, controles apilados **`Oscuro`/`Claro`** arriba y **`Acerca de`** abajo, y botón **`¡Califícame!`** a la derecha.
+  - **Footer (`Footer.jsx`):** 100% CSS sin `footer.jpg` ni rotación de texto; fijo `©2026 - Dirección de Desarrollo Curricular (DDC).` a la izquierda y `• Planeamientos 2027` en texto plano a la derecha.
+  - **4 Vistas y navegación `Volver a:`:** Píldoras clicables con el color exacto de cada selección (`[Oferta]`, `[Asignatura]`, `[Grado]`), íconos SVG preservados en botones de Ofertas y Asignaturas, y tabla `CONTENIDO DESCARGABLE` (Vista 4) con color dinámico del grado seleccionado.
 - Rediseño Integral a Flujo Visual Guiado en 4 Pantallas Progresivas (4 de noviembre de 2026): por directriz de la asesora de la DDC y el Sponsor (Chris), se sustituyó la tabla general con filtros de columna y buscador de texto por un navegador visual progresivo de **4 pantallas obligatorias** dentro del **App Shell** en un único **Modo Claro Institucional Luminoso (`#FFFFFF`)** (eliminado el botón Claro/Oscuro):
   1. **Vista 1 (`Ofertas Educativas`):** Ilustración central redimensionable `/assets/images/profe.png` rodeada en órbita por los 7 botones 3D de las Ofertas Educativas Oficiales.
   2. **Vista 2 (`Asignaturas`):** Ilustración central `/assets/images/bolso.png` + insignia de la Oferta seleccionada al pie, rodeada por los botones 3D de las asignaturas de esa oferta.

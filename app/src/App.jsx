@@ -16,6 +16,28 @@ export default function App() {
   const [resetKey, setResetKey] = useState(0);
   const bulkInProgress = useRef(false);
 
+  // Estado de tema Claro / Oscuro con persistencia local segura
+  const [isDark, setIsDark] = useState(() => {
+    try {
+      return localStorage.getItem('ddc_theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem('ddc_theme', isDark ? 'dark' : 'light');
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  }, [isDark]);
+
   // Carga asíncrona desacoplada del catálogo curricular oficial desde /data/ddc-datos.json
   const cargarCatalogo = async () => {
     setIsLoading(true);
@@ -37,8 +59,6 @@ export default function App() {
   };
 
   useEffect(() => {
-    // Asegurar lienzo claro institucional limpio eliminando cualquier clase 'dark' residual
-    document.documentElement.classList.remove('dark');
     cargarCatalogo();
   }, []);
 
@@ -99,7 +119,7 @@ export default function App() {
     }
   };
 
-  // Volver a la Vista 1 (Ofertas Educativas) desde el botón Inicio del Header
+  // Volver a la Vista 1 (Ofertas Educativas) al hacer clic en el encabezado institucional
   const handleGoHome = () => {
     setDownloadNotice(null);
     setResetKey((prev) => prev + 1);
@@ -116,7 +136,7 @@ export default function App() {
   }
 
   return (
-    <div className="h-screen flex flex-col bg-white text-slate-800 font-sans selection:bg-blue-600 selection:text-white overflow-hidden">
+    <div className="h-screen flex flex-col ddc-shell-bg text-slate-800 dark:text-slate-100 font-sans selection:bg-sky-600 selection:text-white overflow-hidden">
       {/* 0. WCAG 2.4.1: Enlace accesible de salto al contenido principal (Skip Link) */}
       <a
         href="#main-content"
@@ -126,19 +146,21 @@ export default function App() {
       </a>
 
       {/* 1. SECCIÓN: ENCABEZADO (Siempre fijo arriba) */}
-      <div className="flex-shrink-0 z-20 shadow-md">
+      <div className="flex-shrink-0 z-20">
         <Header
           onGoHome={handleGoHome}
           onOpenAbout={() => setIsAboutModalOpen(true)}
+          isDark={isDark}
+          onToggleTheme={() => setIsDark((prev) => !prev)}
         />
       </div>
 
-      {/* 2. SECCIÓN: CONTENIDO PRINCIPAL (Única área con scroll vertical fluido) */}
-      <div className="flex-1 overflow-y-auto min-h-0 bg-white focus:outline-none flex flex-col">
+      {/* 2. SECCIÓN: CONTENIDO PRINCIPAL (Contenedor protagonista con bisel hacia adentro) */}
+      <div className="flex-1 overflow-y-auto min-h-0 focus:outline-none flex flex-col">
         <main
           id="main-content"
           tabIndex="-1"
-          className="max-w-[1680px] w-full mx-auto px-3 sm:px-5 lg:px-8 py-2 sm:py-3 focus:outline-none flex-1 min-h-0 flex flex-col"
+          className="max-w-[1440px] w-full mx-auto px-3 sm:px-5 lg:px-8 py-2.5 sm:py-3.5 focus:outline-none flex-1 min-h-0 flex flex-col"
         >
           {/* Flujo interactivo guiado de 4 vistas progresivas */}
           <GeneralTable
@@ -152,8 +174,8 @@ export default function App() {
         </main>
       </div>
 
-      {/* 3. SECCIÓN: PIE DE PÁGINA (Siempre fijo abajo) */}
-      <div className="flex-shrink-0 z-20 shadow-lg">
+      {/* 3. SECCIÓN: PIE DE PÁGINA (Siempre fijo abajo, 100% CSS) */}
+      <div className="flex-shrink-0 z-20">
         <Footer />
       </div>
 

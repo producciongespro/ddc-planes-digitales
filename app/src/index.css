@@ -5,16 +5,140 @@
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   color-scheme: light;
+
+  /* Tokens institucionales DDC — Modo Claro */
+  --ddc-shell-bg: #E4ECEE;
+  --ddc-card-bg: #FFFFFF;
+  --ddc-card-border: #B9C8CD;
+  --ddc-bevel-shadow: inset 0 4px 12px rgba(15, 42, 62, 0.14), inset 0 -2px 5px rgba(255, 255, 255, 0.92), 0 1px 0 rgba(255, 255, 255, 0.85);
+  --ddc-header-blue: #246DA0;
+  --ddc-header-divider: rgba(9, 43, 72, 0.42);
+  --ddc-header-action: #1E6B9E;
+  --ddc-tab-bg: #007A9E;
+  --ddc-bubble-bg: #E8EFF1;
+  --ddc-bubble-border: #D2DFE3;
+  --ddc-bubble-shadow: 0 6px 16px rgba(15, 42, 62, 0.10);
+  --ddc-bubble-step: #E07A38;
+  --ddc-bubble-text: #0B728E;
+  --ddc-asig-bg: #E6EEEF;
+  --ddc-asig-hover: #D8E6E9;
+  --ddc-asig-text: #00769A;
+  --ddc-footer-text: #156B8A;
 }
 
 html.dark {
   color-scheme: dark;
+
+  /* Tokens institucionales DDC — Modo Oscuro (WCAG 2.1 AA/AAA) */
+  --ddc-shell-bg: #0B1220;
+  --ddc-card-bg: #131D30;
+  --ddc-card-border: #263752;
+  --ddc-bevel-shadow: inset 0 5px 16px rgba(0, 0, 0, 0.58), inset 0 -1px 3px rgba(148, 163, 184, 0.12), 0 1px 0 rgba(148, 163, 184, 0.08);
+  --ddc-header-blue: #14456E;
+  --ddc-header-divider: rgba(148, 163, 184, 0.25);
+  --ddc-header-action: #7DD3FC;
+  --ddc-tab-bg: #0369A1;
+  --ddc-bubble-bg: #1C2A40;
+  --ddc-bubble-border: #334866;
+  --ddc-bubble-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+  --ddc-bubble-step: #FB923C;
+  --ddc-bubble-text: #E2E8F0;
+  --ddc-asig-bg: #1B283C;
+  --ddc-asig-hover: #253650;
+  --ddc-asig-text: #E2E8F0;
+  --ddc-footer-text: #94A3B8;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  background-color: var(--ddc-shell-bg);
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* App Shell — Contenedor protagonista con efecto bisel hacia adentro (CSS puro) */
+.ddc-shell-bg {
+  background-color: var(--ddc-shell-bg);
+}
+
+.ddc-bevel-stage {
+  background-color: var(--ddc-card-bg);
+  border: 1.5px solid var(--ddc-card-border);
+  box-shadow: var(--ddc-bevel-shadow);
+}
+
+/* Encabezado institucional esculpido en CSS */
+.ddc-header-band {
+  background-color: var(--ddc-header-blue);
+  border-bottom-left-radius: 36px;
+  border-bottom-right-radius: 36px;
+  box-shadow: 0 3px 10px rgba(15, 42, 62, 0.14);
+}
+
+@media (min-width: 768px) {
+  .ddc-header-band {
+    border-bottom-left-radius: 46px;
+    border-bottom-right-radius: 46px;
+  }
+}
+
+/* Pestaña superior derecha integrada al borde superior del contenedor */
+.ddc-step-tab {
+  background-color: var(--ddc-tab-bg);
+  border-bottom-left-radius: 26px;
+  border-bottom-right-radius: 26px;
+  box-shadow: 0 3px 8px rgba(0, 74, 102, 0.2);
+}
+
+/* Globo de diálogo del personaje (CSS puro) */
+.ddc-speech-bubble {
+  position: relative;
+  background-color: var(--ddc-bubble-bg);
+  border: 1px solid var(--ddc-bubble-border);
+  box-shadow: var(--ddc-bubble-shadow);
+  border-radius: 22px;
+}
+
+.ddc-speech-bubble--bottom-right::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  right: 26%;
+  width: 24px;
+  height: 16px;
+  background-color: var(--ddc-bubble-bg);
+  clip-path: polygon(0 0, 100% 0, 35% 100%);
+  filter: drop-shadow(0 2px 2px rgba(15, 42, 62, 0.10));
+}
+
+.ddc-speech-bubble--bottom-left::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 24%;
+  width: 24px;
+  height: 16px;
+  background-color: var(--ddc-bubble-bg);
+  clip-path: polygon(0 0, 100% 0, 65% 100%);
+  filter: drop-shadow(0 2px 2px rgba(15, 42, 62, 0.10));
+}
+
+.ddc-speech-bubble--left::after {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 24px;
+  background-color: var(--ddc-bubble-bg);
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  filter: drop-shadow(-2px 1px 2px rgba(15, 42, 62, 0.10));
+}
+
+/* Franja lateral izquierda con sombra interior para botones de Oferta */
+.ddc-oferta-rail {
+  box-shadow: inset -6px 0 10px -4px rgba(0, 0, 0, 0.24);
 }
 
 /* Custom scrollbar */

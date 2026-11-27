@@ -65,10 +65,10 @@ describe('Suite 5: responsive (Matriz de 20 Dimensiones Comerciales de Pantalla)
       const mainElement = await screen.findByRole('main');
       expect(mainElement).toBeInTheDocument();
 
-      // Validar renderizado de la Vista 1 (Ofertas Educativas) y ausencia de selector de modo oscuro
-      expect(screen.getByRole('heading', { name: 'Ofertas Educativas' })).toBeInTheDocument();
-      expect(screen.getByAltText('Docente guía de Ofertas Educativas')).toBeInTheDocument();
-      expect(screen.queryByRole('button', { name: /modo oscuro|cambiar tema/i })).not.toBeInTheDocument();
+      // Validar renderizado de la Vista 1 (1- Ofertas educativas), libro.png y botón de modo oscuro
+      expect(screen.getByRole('heading', { name: '1- Ofertas educativas' })).toBeInTheDocument();
+      expect(screen.getByAltText('Personaje guía de Ofertas Educativas')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Cambiar a modo oscuro/i })).toBeInTheDocument();
 
       // Validar anclaje de Header fijo y Footer fijo (flex-shrink-0 z-20)
       const headerContainers = container.querySelectorAll('.flex-shrink-0.z-20');
