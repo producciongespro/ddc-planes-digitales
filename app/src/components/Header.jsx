@@ -28,7 +28,7 @@ export function Header({ onGoHome, onOpenAbout, isDark = false, onToggleTheme = 
           {/* Título oficial institucional (sin tooltip/hint) */}
           <div className="min-w-0 flex-1 text-center sm:text-left">
             <h1 className="text-sm sm:text-lg md:text-xl lg:text-2xl xl:text-[26px] font-bold tracking-tight text-white leading-tight truncate">
-              {appVersion.heroTitulo || 'Plantillas de Planeamientos Didácticos'}
+              {appVersion.heroTitulo || 'Plantillas de Planeamiento Didáctico'}
             </h1>
           </div>
         </button>
@@ -64,8 +64,8 @@ export function Header({ onGoHome, onOpenAbout, isDark = false, onToggleTheme = 
             <button
               type="button"
               onClick={onOpenAbout}
-              title="Conocer más acerca de Plantillas de Planeamientos Didácticos y la DDC"
-              aria-label="Acerca de Plantillas de Planeamientos Didácticos"
+              title="Conocer más acerca de Plantillas de Planeamiento Didáctico y la DDC"
+              aria-label="Acerca de Plantillas de Planeamiento Didáctico"
               className="group inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1E6B9E] dark:text-sky-300 hover:opacity-85 transition-opacity cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded-md"
             >
               <span className="w-6 h-6 rounded-md bg-[#246DA0] dark:bg-sky-700 text-white flex items-center justify-center shrink-0 shadow-xs text-xs font-black" aria-hidden="true">

@@ -13,14 +13,14 @@ export function SplashScreen({ error, onRetry }) {
         <div className="relative mb-5">
           <img
             src="/assets/images/libro.png"
-            alt="Personaje oficial de Plantillas de Planeamientos Didácticos DDC"
+            alt="Personaje oficial de Plantillas de Planeamiento Didáctico DDC"
             className="w-28 h-28 sm:w-32 sm:h-32 object-contain mx-auto select-none drop-shadow-md"
           />
         </div>
 
         {/* Título institucional */}
         <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mb-1">
-          Plantillas de Planeamientos Didácticos
+          Plantillas de Planeamiento Didáctico
         </h1>
         <p className="text-xs text-[#007A9E] dark:text-sky-400 uppercase tracking-widest font-bold mb-6">
           Ministerio de Educación Pública de Costa Rica

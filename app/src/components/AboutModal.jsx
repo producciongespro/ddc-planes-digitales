@@ -47,7 +47,7 @@ export function AboutModal({ isOpen, onClose }) {
             </div>
             <div>
               <h3 id="modal-about-title" className="text-base font-bold tracking-tight">
-                Acerca de Plantillas de Planeamientos Didácticos
+                Acerca de Plantillas de Planeamiento Didáctico
               </h3>
               <p className="text-xs text-blue-200">
                 Dirección de Desarrollo Curricular (DDC) · MEP Costa Rica

@@ -146,7 +146,7 @@ describe('Suite 7: sensory (Arnés Sensorial, Accesibilidad Ley 7600 y WCAG AA)'
   it('SENS-05: El SplashScreen de carga institucional cuenta con texto descriptivo para asistencia sensorial', () => {
     render(<SplashScreen error={null} onRetry={vi.fn()} />);
 
-    expect(screen.getByText(/Plantillas de Planeamientos Didácticos/i)).toBeInTheDocument();
+    expect(screen.getByText(/Plantillas de Planeamiento Didáctico/i)).toBeInTheDocument();
     expect(screen.getByText(/Ministerio de Educación Pública de Costa Rica/i)).toBeInTheDocument();
     expect(screen.getByText(/Cargando catálogo curricular/i)).toBeInTheDocument();
   });
@@ -165,7 +165,7 @@ describe('Suite 7: sensory (Arnés Sensorial, Accesibilidad Ley 7600 y WCAG AA)'
     fireEvent.click(screen.getByRole('button', { name: /Materno Infantil/i }));
 
     expect(screen.getByText(/1 documento disponible/i)).toBeInTheDocument();
-    expect(screen.getByText('CONTENIDO DESCARGABLE')).toBeInTheDocument();
+    expect(screen.getByText('PLANTILLAS DESCARGABLES')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Descargar todo \(1\)/i })).toBeInTheDocument();
   });
 

@@ -192,7 +192,7 @@ function StageTopBar({
                 onClick={onGoVista3}
                 style={{ backgroundColor: gradoColor }}
                 className="px-3.5 sm:px-4 py-1 rounded-full text-white text-xs sm:text-sm font-bold shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-                title={`Volver a Grados (${gradoSeleccionado})`}
+                title={`Volver a Nivel (${gradoSeleccionado})`}
               >
                 {gradoSeleccionado}
               </button>
@@ -348,8 +348,8 @@ export function GeneralTable({
     : !asignaturaSeleccionada
       ? '2- Asignatura'
       : !gradoSeleccionado
-        ? '3- Grado'
-        : '4- Contenido';
+        ? '3- Nivel'
+        : '4- Plantillas';
 
   const handleGoVista1 = () => {
     setOfertaSeleccionada(null);
@@ -494,7 +494,7 @@ export function GeneralTable({
         <div className="lg:col-span-4 flex flex-col items-center justify-center gap-6 lg:sticky lg:top-4 pt-2">
           <SpeechBubble
             paso="Paso 2 de 4"
-            mensaje="Seleccione la asignatura o área curricular"
+            mensaje="Seleccione la asignatura correspondiente"
             pointer="bottom-right"
           />
           <img
@@ -545,12 +545,12 @@ export function GeneralTable({
       <div className="w-full max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8 pb-4">
         <img
           src="/assets/images/libro.png"
-          alt="Personaje guía de Grado"
+          alt="Personaje guía de Nivel"
           className="w-44 sm:w-52 lg:w-60 h-auto object-contain select-none shrink-0"
         />
         <SpeechBubble
           paso="Paso 3 de 4"
-          mensaje="Seleccione el grado, nivel o subárea"
+          mensaje="Seleccione el nivel correspondiente"
           pointer="left"
         />
       </div>
@@ -592,7 +592,7 @@ export function GeneralTable({
                 className="rounded-lg px-4 sm:px-6 py-3 text-white flex items-center justify-between gap-3 shadow-sm"
               >
                 <span className="text-sm sm:text-base font-black uppercase tracking-wide">
-                  CONTENIDO DESCARGABLE
+                  PLANTILLAS DESCARGABLES
                 </span>
                 <span className="text-xs sm:text-sm font-bold whitespace-nowrap pl-3 border-l border-white/35">
                   {archivos.length}{' '}
@@ -647,16 +647,10 @@ export function GeneralTable({
               </div>
             </div>
 
-            {/* Nota inferior de ayuda / estado de descarga */}
-            {doc && archivos.length > 0 && (
+            {/* Aviso dinámico de descarga masiva (si aplica) */}
+            {doc && archivos.length > 0 && avisoTexto && (
               <div className="mt-5 text-sm sm:text-[15px] font-bold text-[#00769A] dark:text-sky-300">
-                {avisoTexto ? (
-                  <p role="status">{avisoTexto}</p>
-                ) : (
-                  <p>
-                    Puede descargar cada documento individualmente o todos los documentos de este nivel.
-                  </p>
-                )}
+                <p role="status">{avisoTexto}</p>
               </div>
             )}
           </div>
@@ -665,12 +659,12 @@ export function GeneralTable({
           <div className="lg:col-span-4 flex flex-col items-center justify-center gap-5 pt-2">
             <SpeechBubble
               paso="Paso 4 de 4"
-              mensaje="Descargue los archivos curriculares oficiales"
+              mensaje="Descargue las plantillas oficiales"
               pointer="bottom-left"
             />
             <img
               src="/assets/images/libro.png"
-              alt="Personaje guía de Contenido Descargable"
+              alt="Personaje guía de Plantillas Descargables"
               className="w-40 sm:w-48 lg:w-52 h-auto object-contain select-none"
             />
             {doc && archivos.length > 0 && (

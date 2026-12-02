@@ -131,8 +131,8 @@ describe('Suite 2: GeneralTable, Header y Footer (Propuesta Visual CSS-First 4 P
     fireEvent.click(screen.getByRole('button', { name: /I y II Ciclos/i }));
     fireEvent.click(screen.getByRole('button', { name: /Educación Musical/i }));
 
-    expect(screen.getByRole('heading', { name: '3- Grado' })).toBeInTheDocument();
-    expect(screen.getByAltText('Personaje guía de Grado')).toHaveAttribute('src', '/assets/images/libro.png');
+    expect(screen.getByRole('heading', { name: '3- Nivel' })).toBeInTheDocument();
+    expect(screen.getByAltText('Personaje guía de Nivel')).toHaveAttribute('src', '/assets/images/libro.png');
     expect(screen.getByText('Paso 3 de 4')).toBeInTheDocument();
 
     const ordenEsperado = [
@@ -166,11 +166,11 @@ describe('Suite 2: GeneralTable, Header y Footer (Propuesta Visual CSS-First 4 P
     const btnsPreescolar = screen.getAllByRole('button', { name: /Educación Preescolar/i });
     fireEvent.click(btnsPreescolar[btnsPreescolar.length - 1]);
 
-    expect(screen.getByRole('heading', { name: '3- Grado' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '3- Nivel' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Transición/i }));
 
-    expect(screen.getByRole('heading', { name: '4- Contenido' })).toBeInTheDocument();
-    expect(screen.getByText('CONTENIDO DESCARGABLE')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '4- Plantillas' })).toBeInTheDocument();
+    expect(screen.getByText('PLANTILLAS DESCARGABLES')).toBeInTheDocument();
     expect(screen.getByText('1 documento disponible')).toBeInTheDocument();
   });
 
@@ -190,8 +190,8 @@ describe('Suite 2: GeneralTable, Header y Footer (Propuesta Visual CSS-First 4 P
     fireEvent.click(screen.getByRole('button', { name: /Español/i }));
     fireEvent.click(screen.getByRole('button', { name: /Segundo Año \(2°\)/i }));
 
-    expect(screen.getByRole('heading', { name: '4- Contenido' })).toBeInTheDocument();
-    expect(screen.getByText('CONTENIDO DESCARGABLE')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '4- Plantillas' })).toBeInTheDocument();
+    expect(screen.getByText('PLANTILLAS DESCARGABLES')).toBeInTheDocument();
     expect(screen.getByText('2 documentos disponibles')).toBeInTheDocument();
 
     const botonesIndividuales = screen.getAllByTitle(/Descargar archivo individual:/i);
@@ -213,11 +213,11 @@ describe('Suite 2: GeneralTable, Header y Footer (Propuesta Visual CSS-First 4 P
     fireEvent.click(screen.getByRole('button', { name: /I y II Ciclos/i }));
     fireEvent.click(screen.getByRole('button', { name: /Español/i }));
     fireEvent.click(screen.getByRole('button', { name: /Segundo Año \(2°\)/i }));
-    expect(screen.getByRole('heading', { name: '4- Contenido' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '4- Plantillas' })).toBeInTheDocument();
 
     const navVista4 = screen.getByRole('navigation', { name: 'Ruta de navegación' });
     fireEvent.click(within(navVista4).getByRole('button', { name: 'Segundo Año (2°)' }));
-    expect(screen.getByRole('heading', { name: '3- Grado' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '3- Nivel' })).toBeInTheDocument();
 
     const navVista3 = screen.getByRole('navigation', { name: 'Ruta de navegación' });
     fireEvent.click(within(navVista3).getByRole('button', { name: 'Español' }));
@@ -248,7 +248,7 @@ describe('Suite 2: GeneralTable, Header y Footer (Propuesta Visual CSS-First 4 P
       />
     );
 
-    expect(screen.getByRole('heading', { name: 'Plantillas de Planeamientos Didácticos' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Plantillas de Planeamiento Didáctico' })).toBeInTheDocument();
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /^Inicio$/i })).not.toBeInTheDocument();
 
@@ -262,9 +262,12 @@ describe('Suite 2: GeneralTable, Header y Footer (Propuesta Visual CSS-First 4 P
     expect(onOpenAbout).toHaveBeenCalledTimes(1);
   });
 
-  it('Footer: muestra texto institucional fijo sin rotación y Planeamientos 2027 en texto plano', () => {
+  it('Footer: muestra 3 secciones (copyright DDC, correo oficial centrado y Planeamiento 2027 en texto plano)', () => {
     render(<Footer />);
     expect(screen.getByText('©2026 - Dirección de Desarrollo Curricular (DDC).')).toBeInTheDocument();
-    expect(screen.getByText('• Planeamientos 2027')).toBeInTheDocument();
+    const correo = screen.getByRole('link', { name: 'direccion.curricular@mep.go.cr' });
+    expect(correo).toBeInTheDocument();
+    expect(correo).toHaveAttribute('href', 'mailto:direccion.curricular@mep.go.cr');
+    expect(screen.getByText('• Planeamiento 2027')).toBeInTheDocument();
   });
 });

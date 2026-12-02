@@ -2,6 +2,10 @@
 Memoria técnica del proyecto en `app/docs/` (Única Fuente de Verdad - SSOT).
 
 ## Estado actual
+- Ajustes de nomenclatura y Footer solicitados por la Sponsor (2 de diciembre de 2026, rama `ddc-planes-digitales-2.0.1`):
+  - Título oficial unificado en singular a **`Plantillas de Planeamiento Didáctico`** en `index.html`, `version.json`, `SplashScreen.jsx`, `Header.jsx` y `AboutModal.jsx`.
+  - **Footer (`Footer.jsx`)** dividido en 3 secciones: izquierda `©2026 - Dirección de Desarrollo Curricular (DDC).`, centro `direccion.curricular@mep.go.cr` (`mailto:`), derecha `• Planeamiento 2027`.
+  - **Vistas 2, 3 y 4 (`GeneralTable.jsx`):** Vista 2 diálogo `Paso 2 de 4 • Seleccione la asignatura correspondiente`; Vista 3 renombrada a **`3- Nivel`** con diálogo `Paso 3 de 4 • Seleccione el nivel correspondiente`; Vista 4 renombrada a **`4- Plantillas`** con diálogo `Paso 4 de 4 • Descargue las plantillas oficiales`, tabla **`PLANTILLAS DESCARGABLES`**, y eliminado el texto fijo debajo de la tabla.
 - Rediseño UI CSS-First según nueva propuesta de Diseño en rama `ddc-planes-digitales-2.0.1` (27 de noviembre de 2026): implementadas en CSS puro las 4 propuestas de `documentacion/diseño/nueva/` con el personaje oficial `libro.png` (`app/public/assets/images/libro.png`) en las 4 vistas y en `SplashScreen.jsx`:
   - **App Shell y Modo Claro/Oscuro (WCAG 2.1 AA/AAA):** Marco exterior `#E4ECEE` (claro) / `#0B1220` (oscuro) y contenedor protagonista con efecto **bisel hacia adentro** (`.ddc-bevel-stage`) + pestaña superior derecha integrada (`1- Ofertas educativas`, `2- Asignatura`, `3- Grado`, `4- Contenido`).
   - **Header (`Header.jsx`):** Banda azul institucional esculpida en CSS con esquinas inferiores redondeadas (clic vuelve a Vista 1), título oficial **`Plantillas de Planeamientos Didácticos`** sin tooltip/hint, eliminado el botón `Inicio`, controles apilados **`Oscuro`/`Claro`** arriba y **`Acerca de`** abajo, y botón **`¡Califícame!`** a la derecha.
