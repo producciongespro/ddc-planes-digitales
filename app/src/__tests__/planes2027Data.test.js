@@ -65,9 +65,8 @@ describe('Suite 1: planes2027Data (Capa de Datos y Selectores Curriculares)', ()
 
     expect(await fetchPlanesCatalog()).toEqual(catalog);
     const [url, options] = global.fetch.mock.calls[0];
-    expect(url).toContain('/data/ddc-datos.json?_t=');
+    expect(url).toContain('data/ddc-datos.json');
     expect(options.cache).toBe('no-cache');
-    expect(options.headers['Pragma']).toBe('no-cache');
     expect(getItem).not.toHaveBeenCalled();
     expect(setItem).not.toHaveBeenCalled();
     getItem.mockRestore();

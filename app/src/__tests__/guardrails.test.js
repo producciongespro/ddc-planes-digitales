@@ -143,7 +143,7 @@ describe('Suite 4: guardrails (Auditoría Automatizada de Seguridad y Arnés)', 
       // 3. Cero caracteres especiales o mayúsculas en las rutas de descarga
       expect(item.rutaDescarga).toEqual(item.rutaDescarga.toLowerCase());
       // 4. Formato kebab-case POSIX estricto
-      expect(item.rutaRelativa).toMatch(/^[a-z0-9\-]+(\/[a-z0-9\-]+)*$/);
+      expect(item.rutaRelativa).toMatch(/^[a-z0-9-]+(\/[a-z0-9-]+)*$/);
     });
   });
 

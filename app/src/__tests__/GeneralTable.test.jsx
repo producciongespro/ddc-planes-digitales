@@ -74,9 +74,9 @@ describe('Suite 2: GeneralTable, Header y Footer (Propuesta Visual CSS-First 4 P
     render(<GeneralTable planes={mockPlanes} />);
 
     expect(screen.getByRole('heading', { name: '1- Ofertas educativas' })).toBeInTheDocument();
-    const imgLibro = screen.getByAltText('Personaje guía de Ofertas Educativas');
+    const imgLibro = screen.getByTestId('personaje-guia');
     expect(imgLibro).toBeInTheDocument();
-    expect(imgLibro).toHaveAttribute('src', '/assets/images/libro.png');
+    expect(imgLibro).toHaveAttribute('src', expect.stringContaining('assets/images/libro.png'));
     expect(screen.getByText('Paso 1 de 4')).toBeInTheDocument();
 
     expect(screen.getByRole('button', { name: /Educación Preescolar/i })).toBeInTheDocument();
@@ -92,7 +92,10 @@ describe('Suite 2: GeneralTable, Header y Footer (Propuesta Visual CSS-First 4 P
     fireEvent.click(screen.getByRole('button', { name: /I y II Ciclos/i }));
 
     expect(screen.getByRole('heading', { name: '2- Asignatura' })).toBeInTheDocument();
-    expect(screen.getByAltText('Personaje guía de Asignaturas')).toHaveAttribute('src', '/assets/images/libro.png');
+    expect(screen.getByTestId('personaje-guia')).toHaveAttribute(
+      'src',
+      expect.stringContaining('assets/images/libro.png')
+    );
     expect(screen.getByText('Paso 2 de 4')).toBeInTheDocument();
 
     const nav = screen.getByRole('navigation', { name: 'Ruta de navegación' });
@@ -132,7 +135,10 @@ describe('Suite 2: GeneralTable, Header y Footer (Propuesta Visual CSS-First 4 P
     fireEvent.click(screen.getByRole('button', { name: /Educación Musical/i }));
 
     expect(screen.getByRole('heading', { name: '3- Nivel' })).toBeInTheDocument();
-    expect(screen.getByAltText('Personaje guía de Nivel')).toHaveAttribute('src', '/assets/images/libro.png');
+    expect(screen.getByTestId('personaje-guia')).toHaveAttribute(
+      'src',
+      expect.stringContaining('assets/images/libro.png')
+    );
     expect(screen.getByText('Paso 3 de 4')).toBeInTheDocument();
 
     const ordenEsperado = [

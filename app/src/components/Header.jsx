@@ -1,5 +1,6 @@
 import React from 'react';
 import appVersion from '../data/version.json';
+import { IMAGENES } from '../utils/rutas';
 
 export function Header({ onGoHome, onOpenAbout, isDark = false, onToggleTheme = () => {} }) {
   return (
@@ -19,8 +20,10 @@ export function Header({ onGoHome, onOpenAbout, isDark = false, onToggleTheme = 
           {/* Escudo / Banner oficial del MEP */}
           <div className="flex items-center shrink-0 pr-3 sm:pr-5 border-r-2 border-black/25">
             <img
-              src="/assets/images/header.jpg"
+              src={IMAGENES.header}
               alt="Ministerio de Educación Pública · Gobierno de Costa Rica"
+              width={160}
+              height={48}
               className="w-16 sm:w-auto h-auto sm:h-11 md:h-12 object-contain block select-none rounded-sm"
             />
           </div>
@@ -86,8 +89,11 @@ export function Header({ onGoHome, onOpenAbout, isDark = false, onToggleTheme = 
             className="inline-flex items-center transition-transform hover:scale-105 active:scale-95 drop-shadow-sm"
           >
             <img
-              src="/assets/images/calificame_fullcolor2.png"
+              src={IMAGENES.calificame}
               alt="¡Califícame!"
+              width={64}
+              height={48}
+              loading="lazy"
               className="w-16 sm:w-auto h-auto sm:h-11 md:h-12 object-contain block select-none"
             />
           </a>

@@ -1,30 +1,60 @@
 {
   "name": "ddc-planes-digitales",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.1.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "generar-zips": "node scripts/generar-zips.mjs",
     "test": "vitest run",
-    "test:unit": "vitest run src/__tests__/planes2027Data.test.js src/__tests__/GeneralTable.test.jsx src/__tests__/SplashScreen.test.jsx src/__tests__/ErrorBoundary.test.jsx",
+    "test:unit": "vitest run src/__tests__/planes2027Data.test.js src/__tests__/GeneralTable.test.jsx src/__tests__/SplashScreen.test.jsx src/__tests__/ErrorBoundary.test.jsx src/__tests__/contraste.test.js",
     "test:watch": "vitest",
     "audit:guardrails": "vitest run src/__tests__/guardrails.test.js"
   },
+  "lint-staged": {
+    "src/**/*.{js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "src/**/*.{css,json}": [
+      "prettier --write"
+    ]
+  },
   "dependencies": {
+    "fflate": "^0.8.3",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@tailwindcss/vite": "^4.3.3",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.7",
     "@vitejs/plugin-react": "^6.1.1",
+    "archiver": "^8.0.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
     "jsdom": "^29.1.1",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.2",
     "tailwindcss": "^4.3.3",
     "vite": "^8.3.2",
-    "vitest": "^5.0.3"
+    "vitest": "^5.0.3",
+    "vitest-axe": "^0.1.0"
   }
 }

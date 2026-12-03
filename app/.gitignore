@@ -12,10 +12,17 @@ node_modules/
 dist/
 dist-ssr/
 *.local
+coverage/
+.eslintcache
+
+# Estructura física de planeamientos y ZIPs generados (no se versionan)
 public/data/ddc-planeamientos/
+public/data/zips/
+*.zip
 
 # System and editor files
 .DS_Store
 .idea/
 .vscode/
 Thumbs.db
+~$*

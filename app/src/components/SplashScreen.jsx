@@ -1,4 +1,5 @@
 import React from 'react';
+import { IMAGENES } from '../utils/rutas';
 
 /**
  * Componente institucional de Splash Screen y pantalla de contingencia por error de red.
@@ -12,8 +13,11 @@ export function SplashScreen({ error, onRetry }) {
         {/* Personaje oficial DDC (libro.png) */}
         <div className="relative mb-5">
           <img
-            src="/assets/images/libro.png"
-            alt="Personaje oficial de Plantillas de Planeamiento Didáctico DDC"
+            src={IMAGENES.libro}
+            alt=""
+            aria-hidden="true"
+            width={128}
+            height={128}
             className="w-28 h-28 sm:w-32 sm:h-32 object-contain mx-auto select-none drop-shadow-md"
           />
         </div>

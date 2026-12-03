@@ -2,26 +2,48 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/mep-logo.svg" />
+    <link rel="icon" type="image/svg+xml" href="./mep-logo.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Plantillas de Planeamiento Didáctico | DDC MEP</title>
-    <meta name="description" content="Repositorio oficial de planeamientos curriculares de la Dirección de Desarrollo Curricular (DDC) del Ministerio de Educación Pública de Costa Rica." />
+    <meta
+      name="description"
+      content="Repositorio oficial de planeamientos curriculares de la Dirección de Desarrollo Curricular (DDC) del Ministerio de Educación Pública de Costa Rica."
+    />
     <meta name="theme-color" content="#003B71" />
     <meta name="author" content="Dirección de Desarrollo Curricular · MEP Costa Rica" />
     <meta name="robots" content="index, follow" />
 
-    <!-- Open Graph / Meta etiquetas para compartir institucionalmente en Teams, WhatsApp y Redes -->
+    <!-- Open Graph / Twitter Card (configurar VITE_SITE_URL en build para URL absoluta) -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Plantillas de Planeamiento Didáctico · DDC MEP" />
-    <meta property="og:description" content="Catálogo nacional normado de planeamientos educativos aprobados por el Consejo Superior de Educación para la Educación Pública Costarricense." />
-    <meta property="og:image" content="/assets/images/header-logo.png" />
+    <meta
+      property="og:description"
+      content="Catálogo nacional normado de planeamientos educativos aprobados por el Consejo Superior de Educación para la Educación Pública Costarricense."
+    />
+    <meta property="og:image" content="%VITE_SITE_URL%/assets/images/header.jpg" />
     <meta property="og:locale" content="es_CR" />
 
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Plantillas de Planeamiento Didáctico · DDC MEP" />
-    <meta name="twitter:description" content="Catálogo nacional normado de planeamientos educativos aprobados por el Consejo Superior de Educación para la Educación Pública Costarricense." />
-    <meta name="twitter:image" content="/assets/images/header-logo.png" />
+    <meta
+      name="twitter:description"
+      content="Catálogo nacional normado de planeamientos educativos aprobados por el Consejo Superior de Educación para la Educación Pública Costarricense."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/assets/images/header.jpg" />
+
+    <!-- Aplica el tema claro/oscuro antes del primer render para evitar parpadeo (FOUC) -->
+    <script>
+      (function () {
+        try {
+          var guardado = localStorage.getItem('ddc_theme');
+          var oscuro =
+            guardado === 'dark' ||
+            (!guardado && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (oscuro) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
     <div id="root" class="min-h-screen flex flex-col"></div>

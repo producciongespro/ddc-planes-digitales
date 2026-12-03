@@ -1,43 +1,57 @@
-name: MEP Quality Gate & Test Harness (CI)
+name: MEP Quality Gate (CI)
 
 on:
   push:
     branches:
-      - ddc-planes-digitales-1.0.0
       - main
+      - 'ddc-planes-digitales-*'
   pull_request:
     branches:
-      - ddc-planes-digitales-1.0.0
       - main
+      - 'ddc-planes-digitales-*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   quality-gate:
-    name: Guardrails, Unit Tests & Production Build
+    name: Lint, pruebas y build de producción
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     defaults:
       run:
         working-directory: ./app
 
     steps:
-      - name: 📥 Clonar repositorio
+      - name: Clonar repositorio
         uses: actions/checkout@v4
 
-      - name: ⚙️ Configurar Node.js 20
+      - name: Configurar Node.js (según .nvmrc)
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: './app/.nvmrc'
           cache: 'npm'
           cache-dependency-path: './app/package-lock.json'
 
-      - name: 📦 Instalar dependencias limpias
+      - name: Instalar dependencias
         run: npm ci
 
-      - name: 🛡️ Ejecutar Auditoría de Guardrails (Anti-Mojibake, Zero-Windows-Paths, Desacople)
-        run: npm run audit:guardrails
+      - name: Auditoría de dependencias (vulnerabilidades altas o críticas)
+        run: npm audit --audit-level=high --omit=dev
 
-      - name: 🧪 Ejecutar Suite Completa de Pruebas (39 pruebas + 20 Viewports)
+      - name: Lint (ESLint)
+        run: npm run lint
+
+      - name: Formato (Prettier)
+        run: npm run format:check
+
+      - name: Pruebas (Vitest)
         run: npm test
 
-      - name: 🏗️ Verificar Compilación Limpia de Producción (Bundle < 300 KB)
+      - name: Build de producción
         run: npm run build

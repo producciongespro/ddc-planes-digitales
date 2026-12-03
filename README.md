@@ -1,14 +1,13 @@
 # DDC Planes Digitales (Repositorio Curricular Oficial 2027)
 
-Aplicación web institucional desarrollada para el **Ministerio de Educación Pública de Costa Rica (MEP)** y la **Dirección de Desarrollo Curricular (DDC)**. Permite a los docentes de todo el país consultar, filtrar y descargar los planeamientos educativos oficiales aprobados por el Consejo Superior de Educación (CSE) para el ciclo lectivo 2027.
+Aplicación web institucional desarrollada para el **Ministerio de Educación Pública de Costa Rica (MEP)** y la **Dirección de Desarrollo Curricular (DDC)**. Permite a las personas docentes de todo el país consultar y descargar las plantillas de planeamiento didáctico oficiales aprobadas por el Consejo Superior de Educación (CSE) para el ciclo lectivo 2027.
 
 ---
 
-## 📌 Especificaciones Generales
-- **Versión del Software:** `1.0.1` (`[versión].[liberación].[compilado]`)
-- **Total de Planeamientos:** 197 carpetas y paquetes normados oficiales en formato ZIP.
-- **Ofertas Educativas:** 7 ramas oficiales de la DDC:
-  1. Educación Preescolar (Materno Infantil y Transición)
+## Especificaciones Generales
+- **Versión del Software:** `2.1.0` (fuente única en `app/package.json` y `app/src/data/version.json`).
+- **Total de Planeamientos:** 197 niveles curriculares oficiales en 7 ofertas educativas de la DDC:
+  1. Educación Preescolar (Materno Infantil, Interactivo II, Transición y Grupo Heterogéneo)
   2. I y II Ciclos (Primaria regular de 1° a 6° año)
   3. III Ciclo y Educación Diversificada (Secundaria Académica y Técnica)
   4. Educación de Personas Jóvenes y Adultas (EPJA - IPEC / CINDEA)
@@ -18,48 +17,41 @@ Aplicación web institucional desarrollada para el **Ministerio de Educación P�
 
 ---
 
-## 🚀 Tecnologías y Arquitectura
-- **Frontend:** React 19, JavaScript moderno (ES Modules), Tailwind CSS, Vite.
-- **Arquitectura de Maquetación:** **App Shell** (Header y Footer anclados al viewport, scroll confinado al contenedor central).
-- **Iconografía:** Iconos temáticos vectoriales en SVG nativo sin dependencias externas.
-- **Persistencia de Métricas:** Almacenamiento local seguro (`localStorage`) con migración automática y sincronización de descargas en tiempo real.
-- **Temas:** Soporte nativo para modo Claro y Oscuro con persistencia institucional.
+## Tecnologías y Arquitectura
+- **Frontend:** React 19, JavaScript (ES Modules + JSDoc `checkJs`), Tailwind CSS 4, Vite 8.
+- **Arquitectura Modular:** Flujo progresivo de 4 vistas (`src/components/catalogo/`), hooks dedicados (`src/hooks/`), paleta WCAG 2.1 AA (`src/theme/paleta.js`) y capa de datos desacoplada (`src/data/planes2027Data.js`).
+- **Temas:** Modo Claro y Oscuro con detección automática de `prefers-color-scheme` y persistencia local sin parpadeo.
+- **Despliegue Portátil:** Compila con `base: './'` para funcionar en la raíz o en cualquier subcarpeta de Apache (ver `app/docs/DESPLIEGUE.md`).
 
 ---
 
-## 💻 Instalación y Ejecución Local
+## Instalación y Comandos Locales
 
 ### Prerrequisitos
-- Node.js (v18 o superior recomendado)
+- Node.js **22 LTS** o superior (ver `app/.nvmrc`)
 - Git
 
 ### Pasos
-1. Clonar el repositorio:
-   ```bash
-   git clone https://github.com/producciongespro/ddc-planes-digitales.git
-   cd ddc-planes-digitales
-   ```
+```bash
+cd app
+npm ci
+npm run dev
+```
 
-2. Ingresar a la carpeta de la aplicación e instalar dependencias:
-   ```bash
-   cd app
-   npm install
-   ```
-
-3. Iniciar el servidor local de desarrollo:
-   ```bash
-   npm run dev
-   ```
-   Abrir en el navegador: [http://localhost:5173](http://localhost:5173)
-
-4. Compilar para producción:
-   ```bash
-   npm run build
-   ```
+### Scripts principales (dentro de `app/`)
+| Comando | Descripción |
+|---|---|
+| `npm run dev` | Servidor de desarrollo (`http://localhost:5173`) |
+| `npm run lint` | Auditoría estática con ESLint (`react`, `react-hooks`, `jsx-a11y`) |
+| `npm run format:check` | Verificación de formato con Prettier |
+| `npm run generar-zips` | Genera un ZIP único por nivel con 2 o más archivos (en `public/data/zips/`, ignorado por Git) |
+| `npm run test:unit` | Pruebas unitarias rápidas |
+| `npm test` | Suite completa (unitarias, contraste WCAG, `axe-core`, responsividad, caos y guardrails) |
+| `npm run build` | Compilación de producción en `app/dist/` |
 
 ---
 
-## 🏛️ Créditos Institucionales
+## Créditos Institucionales
 - **Institución:** Ministerio de Educación Pública de Costa Rica (MEP).
 - **Dependencia:** Dirección de Desarrollo Curricular (DDC).
 - **Aprobación:** Consejo Superior de Educación (CSE).

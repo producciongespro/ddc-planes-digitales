@@ -43,37 +43,52 @@ describe('Suite 6: chaos (Arnés de Caos y Resiliencia Extrema)', () => {
     clickSpy.mockRestore();
   });
 
-  it('solicita en orden todos los ZIP en la Vista 4 (Contenido) mediante Descargar todo sin registrar estadísticas', async () => {
-    const archivos = [1, 2].map((n) => ({ nombre: `plan-${n}.zip`, tipo: 'ZIP', ruta: `/data/ddc-planeamientos/plan-${n}.zip`, tamanoLegible: '1 KB' }));
-    global.fetch = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => [{
-        id: 'DDC-2027-001',
-        ofertaCodigo: 'PREESCOLAR',
-        ofertaNombre: 'Educación Preescolar',
-        asignatura: 'Matemática',
-        grado: 'Transición',
-        archivos
-      }]
+  it('genera y descarga un único archivo ZIP con nivel y fecha/hora al pulsar Descargar todo (2+ archivos)', async () => {
+    const archivos = [1, 2].map((n) => ({ nombre: `plan-${n}.pdf`, tipo: 'PDF', ruta: `/data/ddc-planeamientos/plan-${n}.pdf`, tamanoLegible: '1 KB' }));
+    global.fetch = vi.fn().mockImplementation((url) => {
+      if (String(url).includes('ddc-datos.json')) {
+        return Promise.resolve({
+          ok: true,
+          json: async () => [{
+            id: 'DDC-2027-001',
+            ofertaCodigo: 'PREESCOLAR',
+            ofertaNombre: 'Educación Preescolar',
+            asignatura: 'Matemática',
+            grado: 'Transición',
+            archivos
+          }]
+        });
+      }
+      return Promise.resolve({
+        ok: true,
+        arrayBuffer: async () => new TextEncoder().encode(`contenido-${url}`).buffer
+      });
     });
-    const rutasSolicitadas = [];
+
+    const createObjectURLSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-zip');
+    const revokeObjectURLSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const descargas = [];
     const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function () {
-      rutasSolicitadas.push(this.getAttribute('href'));
+      descargas.push({ href: this.getAttribute('href'), download: this.getAttribute('download') });
     });
 
     render(<App />);
 
-    // Avanzar hasta Vista 4 (Contenido)
+    // Avanzar hasta Vista 4 (Plantillas)
     fireEvent.click(await screen.findByRole('button', { name: /Educación Preescolar/i }));
     fireEvent.click(screen.getByRole('button', { name: /Matemática/i }));
     fireEvent.click(screen.getByRole('button', { name: /Transición/i }));
 
     fireEvent.click(await screen.findByRole('button', { name: /Descargar todo \(2\)/i }));
-    expect(screen.getByRole('button', { name: /Solicitando descargas/i })).toBeDisabled();
-    await waitFor(() => expect(rutasSolicitadas).toEqual(archivos.map((archivo) => archivo.ruta)));
-    expect(await screen.findByRole('status')).toHaveTextContent('Se solicitaron 2 descargas');
+    await waitFor(() => expect(descargas).toHaveLength(1));
+    expect(descargas[0].href).toBe('blob:mock-zip');
+    expect(descargas[0].download).toMatch(/^transicion_\d{2}-\d{2}-\d{4}_\d{2}-\d{2}\.zip$/);
+    expect(await screen.findByRole('status')).toHaveTextContent('paquete ZIP único (2 archivos)');
     expect(localStorage.getItem('mep-ddc-planes-2027-downloads')).toBeNull();
+
     clickSpy.mockRestore();
+    createObjectURLSpy.mockRestore();
+    revokeObjectURLSpy.mockRestore();
   });
 
   it('CHAOS-01: Caída abrupta de red (Failed to fetch / Offline) muestra contingencia sin pantalla blanca', async () => {

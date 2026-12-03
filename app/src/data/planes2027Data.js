@@ -1,6 +1,8 @@
+import { resolverRutaPublica } from '../utils/rutas';
+
 /**
  * Capa de datos desacoplada para el repositorio de planes curriculares 2027.
- * El catálogo oficial se consulta dinámicamente mediante fetch() a /data/ddc-datos.json
+ * El catálogo oficial se consulta dinámicamente mediante fetch() a data/ddc-datos.json
  * para permitir actualizaciones en caliente sin recompilar el bundle de React.
  */
 
@@ -32,8 +34,8 @@ export function ordenarGrados(a = '', b = '') {
     return indicePreescolarA - indicePreescolarB;
   }
 
-  const numeroA = Number(strA.match(/\bAño \((\d{1,2})°\)$/)?.[1]);
-  const numeroB = Number(strB.match(/\bAño \((\d{1,2})°\)$/)?.[1]);
+  const numeroA = Number(strA.match(/\bAño \((\d{1,2})°\)$/)?.[1] || strA.match(/(\d{1,2})°/)?.[1]);
+  const numeroB = Number(strB.match(/\bAño \((\d{1,2})°\)$/)?.[1] || strB.match(/(\d{1,2})°/)?.[1]);
   const esAnioA = numeroA >= 1 && numeroA <= 12;
   const esAnioB = numeroB >= 1 && numeroB <= 12;
   if (esAnioA || esAnioB) {
@@ -142,13 +144,9 @@ export function getPlanesBySelection(planes = [], ofertaCodigo, asignatura, grad
  * @returns {Promise<Array<any>>}
  */
 export async function fetchPlanesCatalog() {
-  const url = `/data/ddc-datos.json?_t=${Date.now()}`;
+  const url = resolverRutaPublica('data/ddc-datos.json');
   const response = await fetch(url, {
-    cache: 'no-cache',
-    headers: {
-      'Pragma': 'no-cache',
-      'Cache-Control': 'no-cache'
-    }
+    cache: 'no-cache'
   });
 
   if (!response.ok) {

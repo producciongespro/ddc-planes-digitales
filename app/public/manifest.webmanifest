@@ -1,0 +1,17 @@
+{
+  "name": "Plantillas de Planeamiento Didáctico · DDC MEP",
+  "short_name": "Planes DDC 2027",
+  "description": "Repositorio oficial de planeamientos curriculares de la Dirección de Desarrollo Curricular (MEP Costa Rica).",
+  "lang": "es-CR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#E4ECEE",
+  "theme_color": "#003B71",
+  "icons": [
+    {
+      "src": "./mep-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

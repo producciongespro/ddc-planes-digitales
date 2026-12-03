@@ -1,0 +1,32 @@
+# ============================================================
+# Configuración Apache para DDC Planes Digitales (dist/)
+# ============================================================
+
+# Deshabilitar listado de directorios
+Options -Indexes
+
+# Tipos MIME recomendados
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType application/zip .zip
+  AddType application/pdf .pdf
+</IfModule>
+
+# Cabeceras de seguridad
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self';"
+</IfModule>
+
+# Políticas de caché: assets con hash largo, catálogo JSON con revalidación (ETag)
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|svg|png|jpg|jpeg|webp|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "ddc-datos\.json$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

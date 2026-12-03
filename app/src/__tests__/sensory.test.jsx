@@ -166,7 +166,8 @@ describe('Suite 7: sensory (Arnés Sensorial, Accesibilidad Ley 7600 y WCAG AA)'
 
     expect(screen.getByText(/1 documento disponible/i)).toBeInTheDocument();
     expect(screen.getByText('PLANTILLAS DESCARGABLES')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Descargar todo \(1\)/i })).toBeInTheDocument();
+    // Con 1 solo archivo no se muestra "Descargar todo" (solo aplica para 2 o más archivos)
+    expect(screen.queryByRole('button', { name: /Descargar todo/i })).not.toBeInTheDocument();
   });
 
   it('SENS-07: Cumplimiento WCAG 2.4.1 (Bypass Blocks) con Skip Link accesible al catálogo principal', async () => {

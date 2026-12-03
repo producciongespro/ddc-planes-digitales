@@ -23,6 +23,11 @@
   --ddc-asig-bg: #E6EEEF;
   --ddc-asig-hover: #D8E6E9;
   --ddc-asig-text: #00769A;
+  --ddc-volver-text: #00818E;
+  --ddc-download-btn: #565B64;
+  --ddc-download-btn-hover: #3F444C;
+  --ddc-primary-btn: #2277B8;
+  --ddc-primary-btn-hover: #1B6399;
   --ddc-footer-text: #156B8A;
 }
 
@@ -46,6 +51,11 @@ html.dark {
   --ddc-asig-bg: #1B283C;
   --ddc-asig-hover: #253650;
   --ddc-asig-text: #E2E8F0;
+  --ddc-volver-text: #38BDF8;
+  --ddc-download-btn: #334155;
+  --ddc-download-btn-hover: #475569;
+  --ddc-primary-btn: #2277B8;
+  --ddc-primary-btn-hover: #1B6399;
   --ddc-footer-text: #94A3B8;
 }
 
