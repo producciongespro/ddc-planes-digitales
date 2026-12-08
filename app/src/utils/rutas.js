@@ -19,8 +19,18 @@ export function resolverRutaPublica(ruta = '') {
   if (!ruta) return '';
   if (/^(?:[a-z]+:)?\/\//i.test(ruta) || /^(data|blob):/i.test(ruta)) return ruta;
   const limpia = String(ruta).replace(/^\.?\/+/, '');
+  const codificada = limpia
+    .split('/')
+    .map((segmento) => {
+      try {
+        return encodeURIComponent(decodeURIComponent(segmento));
+      } catch {
+        return encodeURIComponent(segmento);
+      }
+    })
+    .join('/');
   const base = BASE.endsWith('/') ? BASE : `${BASE}/`;
-  return `${base}${limpia}`;
+  return `${base}${codificada}`;
 }
 
 /** Rutas de imágenes institucionales. */

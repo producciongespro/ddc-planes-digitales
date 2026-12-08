@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { getOrientacionesByOferta } from '../../data/planes2027Data';
 import { useNavegacionCatalogo } from '../../hooks/useNavegacionCatalogo';
 import { StageTopBar } from './StageTopBar';
 import { VistaOfertas } from './VistaOfertas';
@@ -68,7 +69,11 @@ export function CatalogoFlujo({
         ofertaColor={nav.ofertaColor}
         asignaturaSeleccionada={nav.asignaturaSeleccionada}
         asignaturaColor={nav.asignaturaColor}
-        gradoSeleccionado={nav.gradoSeleccionado}
+        gradoSeleccionado={
+          nav.gradoSeleccionado === 'Nivel Único' || nav.gradoSeleccionado === 'Multigrado / Unidocente'
+            ? null
+            : nav.gradoSeleccionado
+        }
         gradoColor={nav.gradoColor}
         onGoVista1={nav.irAVista1}
         onGoVista2={nav.irAVista2}
@@ -82,6 +87,7 @@ export function CatalogoFlujo({
         <VistaAsignaturas
           asignaturas={nav.asignaturasDisponibles}
           onSelectAsignatura={nav.seleccionarAsignatura}
+          orientacionesDoc={getOrientacionesByOferta(planes, nav.ofertaSeleccionada)}
         />
       )}
       {nav.pasoNumero === 3 && (

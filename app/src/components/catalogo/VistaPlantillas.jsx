@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { IconDownload, IconDocument } from '../Icons';
-import { formatearNombreEditorial } from '../../utils/formato';
-import { IMAGENES } from '../../utils/rutas';
+import { IMAGENES, resolverRutaPublica } from '../../utils/rutas';
 import { SpeechBubble } from './SpeechBubble';
 
 export function VistaPlantillas({
@@ -12,7 +11,56 @@ export function VistaPlantillas({
   downloadingId,
   downloadNotice
 }) {
-  const archivos = Array.isArray(doc?.archivos) ? doc.archivos : [];
+  const archivosDeclarados = Array.isArray(doc?.archivos) ? doc.archivos : [];
+  const esEntornoTest = import.meta.env?.MODE === 'test';
+  const necesitaVerificacion =
+    !esEntornoTest && archivosDeclarados.length > 0 && typeof fetch === 'function';
+  const [verificacion, setVerificacion] = useState(null);
+
+  useEffect(() => {
+    const lista = Array.isArray(doc?.archivos) ? doc.archivos : [];
+    if (esEntornoTest || lista.length === 0 || typeof fetch !== 'function') {
+      return undefined;
+    }
+
+    let cancelado = false;
+
+    Promise.all(
+      lista.map(async (arch) => {
+        if (!arch?.ruta) return null;
+        try {
+          const resp = await fetch(resolverRutaPublica(arch.ruta), {
+            method: 'HEAD',
+            cache: 'no-store'
+          });
+          const contentType = (resp.headers?.get('content-type') || '').toLowerCase();
+          if (resp.ok && !contentType.includes('text/html')) {
+            return arch;
+          }
+          return null;
+        } catch {
+          return null;
+        }
+      })
+    ).then((resultados) => {
+      if (cancelado) return;
+      setVerificacion({
+        docId: doc?.id,
+        archivos: resultados.filter(Boolean)
+      });
+    });
+
+    return () => {
+      cancelado = true;
+    };
+  }, [doc, esEntornoTest]);
+
+  const verificando = necesitaVerificacion && verificacion?.docId !== doc?.id;
+  const archivos = necesitaVerificacion
+    ? verificacion?.docId === doc?.id
+      ? verificacion.archivos
+      : []
+    : archivosDeclarados;
   const avisoTexto =
     downloadNotice && typeof downloadNotice === 'object'
       ? downloadNotice.id === doc?.id
@@ -40,7 +88,9 @@ export function VistaPlantillas({
                 PLANTILLAS DESCARGABLES
               </span>
               <span className="text-xs sm:text-sm font-bold whitespace-nowrap pl-3 border-l border-white/35">
-                {archivos.length} {archivos.length === 1 ? 'documento disponible' : 'documentos disponibles'}
+                {verificando
+                  ? 'Verificando...'
+                  : `${archivos.length} ${archivos.length === 1 ? 'documento disponible' : 'documentos disponibles'}`}
               </span>
             </div>
 
@@ -48,10 +98,14 @@ export function VistaPlantillas({
               data-contenido-table-scroll="true"
               className="mt-2 divide-y-0 flex flex-col flex-1 min-h-0 overflow-y-auto"
             >
-              {archivos.length > 0 ? (
+              {verificando ? (
+                <div className="py-10 px-6 text-center text-base font-semibold text-slate-500 dark:text-slate-400">
+                  Verificando disponibilidad de archivos...
+                </div>
+              ) : archivos.length > 0 ? (
                 archivos.map((arch, idx) => {
                   const tipoDoc = (arch.tipo || 'ZIP').toUpperCase();
-                  const tituloLegible = formatearNombreEditorial(arch.nombre);
+                  const nombreArchivo = arch.nombre || 'Archivo';
                   return (
                     <div
                       key={`${arch.nombre || 'archivo'}-${idx}`}
@@ -68,9 +122,9 @@ export function VistaPlantillas({
                         <div className="min-w-0">
                           <p
                             className="text-sm sm:text-base font-bold text-[var(--ddc-asig-text)] break-words leading-snug"
-                            title={arch.nombre}
+                            title={nombreArchivo}
                           >
-                            {tituloLegible}
+                            {nombreArchivo}
                           </p>
                         </div>
                       </div>
@@ -96,7 +150,7 @@ export function VistaPlantillas({
             </div>
           </div>
 
-          {doc && archivos.length > 0 && avisoTexto && (
+          {doc && !verificando && archivos.length > 0 && avisoTexto && (
             <div className="mt-5 text-sm sm:text-[15px] font-bold text-[var(--ddc-asig-text)]">
               <p role="status">{avisoTexto}</p>
             </div>
@@ -119,10 +173,10 @@ export function VistaPlantillas({
             data-testid="personaje-guia"
             className="w-40 sm:w-48 lg:w-52 h-auto object-contain select-none"
           />
-          {doc && archivos.length >= 2 && (
+          {doc && !verificando && archivos.length >= 2 && (
             <button
               type="button"
-              onClick={() => onDownloadAll(doc)}
+              onClick={() => onDownloadAll({ ...doc, archivos })}
               disabled={Boolean(downloadingId)}
               className="px-6 py-2.5 rounded-lg bg-[var(--ddc-primary-btn)] hover:bg-[var(--ddc-primary-btn-hover)] active:scale-95 text-white font-bold text-sm sm:text-base shadow-md disabled:opacity-50 disabled:cursor-not-allowed transition-all inline-flex items-center gap-2.5 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-400"
               title={`Generar y descargar un único archivo ZIP con los ${archivos.length} documentos de ${doc.asignatura} (${doc.grado})`}

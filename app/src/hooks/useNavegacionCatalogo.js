@@ -19,6 +19,8 @@ import {
  * Centraliza el estado de selección, los selectores memoizados,
  * el orden institucional y el retroceso con la tecla Escape.
  */
+const GRADOS_VIRTUALES = new Set(['Nivel Único', 'Multigrado / Unidocente']);
+
 export function useNavegacionCatalogo(planes = [], { resetKey = 0, isModalOpen = false } = {}) {
   const [ofertaSeleccionada, setOfertaSeleccionada] = useState(null);
   const [asignaturaSeleccionada, setAsignaturaSeleccionada] = useState(null);
@@ -36,7 +38,12 @@ export function useNavegacionCatalogo(planes = [], { resetKey = 0, isModalOpen =
 
   const handleStepBack = useCallback(() => {
     if (gradoSeleccionado) {
-      setGradoSeleccionado(null);
+      if (GRADOS_VIRTUALES.has(gradoSeleccionado)) {
+        setAsignaturaSeleccionada(null);
+        setGradoSeleccionado(null);
+      } else {
+        setGradoSeleccionado(null);
+      }
     } else if (asignaturaSeleccionada) {
       setAsignaturaSeleccionada(null);
     } else if (ofertaSeleccionada) {
@@ -134,10 +141,18 @@ export function useNavegacionCatalogo(planes = [], { resetKey = 0, isModalOpen =
     setGradoSeleccionado(null);
   }, []);
 
-  const seleccionarAsignatura = useCallback((nombre) => {
-    setAsignaturaSeleccionada(nombre);
-    setGradoSeleccionado(null);
-  }, []);
+  const seleccionarAsignatura = useCallback(
+    (nombre) => {
+      setAsignaturaSeleccionada(nombre);
+      const grados = getGradosByOfertaAndAsignatura(planes, ofertaSeleccionada, nombre);
+      if (grados.length === 1 && GRADOS_VIRTUALES.has(grados[0])) {
+        setGradoSeleccionado(grados[0]);
+      } else {
+        setGradoSeleccionado(null);
+      }
+    },
+    [planes, ofertaSeleccionada]
+  );
 
   const seleccionarGrado = useCallback((nombre) => {
     setGradoSeleccionado(nombre);

@@ -1,10 +1,13 @@
 import React from 'react';
-import { AsignaturaIcon } from '../Icons';
+import { AsignaturaIcon, IconDocument } from '../Icons';
 import { obtenerColorDinamico } from '../../theme/paleta';
-import { IMAGENES } from '../../utils/rutas';
+import { IMAGENES, resolverRutaPublica } from '../../utils/rutas';
 import { SpeechBubble } from './SpeechBubble';
 
-export function VistaAsignaturas({ asignaturas, onSelectAsignatura }) {
+export function VistaAsignaturas({ asignaturas, onSelectAsignatura, orientacionesDoc = null }) {
+  const rutaOrientaciones = orientacionesDoc?.rutaDescarga
+    ? resolverRutaPublica(orientacionesDoc.rutaDescarga)
+    : '';
   return (
     <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-8 lg:px-10 py-3 sm:py-5">
       <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
@@ -56,6 +59,29 @@ export function VistaAsignaturas({ asignaturas, onSelectAsignatura }) {
             data-testid="personaje-guia"
             className="w-40 sm:w-48 lg:w-56 h-auto object-contain select-none"
           />
+          {orientacionesDoc &&
+            (rutaOrientaciones ? (
+              <a
+                href={rutaOrientaciones}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-lg bg-[#0B6875] hover:bg-[#08525C] active:scale-95 text-white font-bold text-sm sm:text-[15px] shadow-md transition-all inline-flex items-center gap-2.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-400"
+                title={`Abrir documento de orientaciones: ${orientacionesDoc.archivoPrincipal || 'Orientaciones de aplicación'}`}
+              >
+                <IconDocument className="w-5 h-5 text-white shrink-0" />
+                <span>Orientaciones Generales</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                className="px-5 py-2.5 rounded-lg bg-slate-400 dark:bg-slate-600 text-white font-bold text-sm sm:text-[15px] shadow-xs opacity-75 cursor-not-allowed inline-flex items-center gap-2.5"
+                title="Orientaciones de aplicación próximamente disponibles"
+              >
+                <IconDocument className="w-5 h-5 text-white shrink-0" />
+                <span>Orientaciones (próximamente)</span>
+              </button>
+            ))}
         </div>
       </div>
     </div>

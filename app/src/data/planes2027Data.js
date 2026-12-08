@@ -10,7 +10,9 @@ const ORDEN_PREESCOLAR = [
   'Materno Infantil (Interactivo I)',
   'Interactivo II',
   'Transición',
-  'Grupo Heterogéneo'
+  'Grupo Heterogéneo',
+  'Básico',
+  'Óptimo'
 ];
 
 /**
@@ -84,7 +86,7 @@ export function getAsignaturasByOferta(planes = [], ofertaCodigo) {
   const asignaturasSet = new Set();
 
   for (const plan of planes) {
-    if (!plan) continue;
+    if (!plan || plan.esOrientaciones) continue;
     if (plan.ofertaCodigo === ofertaCodigo || plan.ofertaNombre === ofertaCodigo) {
       if (plan.asignatura) {
         asignaturasSet.add(plan.asignatura);
@@ -94,6 +96,24 @@ export function getAsignaturasByOferta(planes = [], ofertaCodigo) {
 
   return Array.from(asignaturasSet).sort((a, b) =>
     a.localeCompare(b, 'es', { sensitivity: 'base' })
+  );
+}
+
+/**
+ * Devuelve el registro de Orientaciones (carpeta 00_Orientaciones) para una oferta dada.
+ * @param {Array<any>} planes
+ * @param {string} ofertaCodigo
+ * @returns {any|null}
+ */
+export function getOrientacionesByOferta(planes = [], ofertaCodigo) {
+  if (!Array.isArray(planes) || !ofertaCodigo) return null;
+  return (
+    planes.find(
+      (plan) =>
+        plan &&
+        plan.esOrientaciones &&
+        (plan.ofertaCodigo === ofertaCodigo || plan.ofertaNombre === ofertaCodigo)
+    ) || null
   );
 }
 
