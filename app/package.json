@@ -16,7 +16,7 @@
     "format:check": "prettier --check .",
     "generar-zips": "node scripts/generar-zips.mjs",
     "test": "vitest run",
-    "test:unit": "vitest run src/__tests__/planes2027Data.test.js src/__tests__/GeneralTable.test.jsx src/__tests__/SplashScreen.test.jsx src/__tests__/ErrorBoundary.test.jsx src/__tests__/contraste.test.js",
+    "test:unit": "vitest run src/__tests__/planes2027Data.test.js src/__tests__/GeneralTable.test.jsx src/__tests__/SplashScreen.test.jsx src/__tests__/ErrorBoundary.test.jsx src/__tests__/contraste.test.js src/__tests__/AboutModal.test.jsx",
     "test:watch": "vitest",
     "audit:guardrails": "vitest run src/__tests__/guardrails.test.js"
   },
@@ -41,7 +41,7 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.7",
     "@vitejs/plugin-react": "^6.1.1",
-    "archiver": "^8.0.0",
+    "archiver": "^7.0.1",
     "eslint": "^9.39.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",

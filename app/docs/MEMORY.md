@@ -1,7 +1,14 @@
 # MEMORY.md — ddc-planes-digitales (Memoria persistente)
+
 Memoria técnica del proyecto en `app/docs/` (Única Fuente de Verdad - SSOT).
 
 ## Estado actual
+
+- Rediseño UI/UX e integración de textos oficiales en `AboutModal.jsx` según `documentacion/AcercaDe.docx` (8 de diciembre de 2026):
+  - Reemplazados todos los textos de _Propósito del Repositorio_, _Dirección de Desarrollo Curricular (DDC)_, _¿Qué encontrará en este repositorio?_ (eliminando «7 Ofertas Educativas DDC» y dejando la tarjeta única literal _Paquetes Oficiales ZIP_) y _Aprobación Legal y Vigencia_ (CSE) para el curso lectivo 2027.
+  - Sustituidos los colores heredados y emojis del sistema por los tokens institucionales DDC (`--ddc-header-blue`, `--ddc-card-bg`, `--ddc-card-border`, `--ddc-bubble-bg`, `--ddc-asig-bg`, `--ddc-primary-btn`) y medallones SVG vectoriales (`IconInstitucion`, `IconOrientacion`, `OfertaIcon`, `IconArchiveZip`, `IconEducacionCivica`, `IconMail`) con contraste certificado WCAG 2.1 AA en Modo Claro y Oscuro.
+  - Mejorado el ciclo de vida accesible `<dialog>` (`showModal()` + fallback JSDOM, foco inicial en «Aceptar», retorno de foco al disparador al cerrar y protección anti-doble disparo en `Escape`) y creada la suite unitaria `src/__tests__/AboutModal.test.jsx` registrada en `npm run test:unit`.
+  - Agregada la sección **Créditos** en `AboutModal.jsx` con el icono `IconUsers` y las 3 fichas del equipo (Tatiana Navarro Mata, Christian Vargas Rojas y Christian Vargas Araya).
 - Ajustes de nomenclatura y Footer solicitados por la Sponsor (2 de diciembre de 2026, rama `ddc-planes-digitales-2.0.1`):
   - Título oficial unificado en singular a **`Plantillas de Planeamiento Didáctico`** en `index.html`, `version.json`, `SplashScreen.jsx`, `Header.jsx` y `AboutModal.jsx`.
   - **Footer (`Footer.jsx`)** dividido en 3 secciones: izquierda `©2026 - Dirección de Desarrollo Curricular (DDC).`, centro `direccion.curricular@mep.go.cr` (`mailto:`), derecha `• Planeamiento 2027`.
@@ -27,7 +34,8 @@ Memoria técnica del proyecto en `app/docs/` (Única Fuente de Verdad - SSOT).
 - Splash Screen institucional con isotipo curricular provisional, spinner doble anillo y reintento ante errores de red.
 
 ## Decisiones tomadas (y por qué)
-- **Navegación Visual Guiada en 4 Pantallas vs. Tabla Única Filtrable:** Sustituida la tabla general y el buscador de texto por el recorrido visual *1. Ofertas Educativas (`profe.png`) $\rightarrow$ 2. Asignaturas (`bolso.png`) $\rightarrow$ 3. Grado (`cuaderno.png` con portada dinámica) $\rightarrow$ 4. Tabla `CONTENIDO DESCARGABLE` + botón `Descargar todo`*. Responde al requerimiento expreso de la asesora de la DDC para ofrecer una experiencia intuitiva y guiada paso a paso para el docente.
+
+- **Navegación Visual Guiada en 4 Pantallas vs. Tabla Única Filtrable:** Sustituida la tabla general y el buscador de texto por el recorrido visual _1. Ofertas Educativas (`profe.png`) $\rightarrow$ 2. Asignaturas (`bolso.png`) $\rightarrow$ 3. Grado (`cuaderno.png` con portada dinámica) $\rightarrow$ 4. Tabla `CONTENIDO DESCARGABLE` + botón `Descargar todo`_. Responde al requerimiento expreso de la asesora de la DDC para ofrecer una experiencia intuitiva y guiada paso a paso para el docente.
 - **Botones 3D 100% Dinámicos en CSS + SVG (Cero Polución de Imágenes):** En lugar de almacenar decenas de imágenes PNG de botones con texto e icono quemados, se construyó `<PillButton3D />` en CSS + SVG que inyecta dinámicamente el color, icono relativo al texto y nombre desde `ddc-datos.json`, dejando únicamente las 3 ilustraciones centrales (`profe.png`, `bolso.png`, `cuaderno.png`) en `app/public/assets/images/`.
 - **Eliminación del Modo Oscuro y Consagración del Lienzo Blanco Institucional (`#FFFFFF`):** Retirado el botón Claro/Oscuro para que las 3 ilustraciones centrales (cuyo fondo nativo es blanco `#FFFFFF`) se fundan de manera 100% invisible con el escenario central y los botones 3D mantengan su máxima viveza cromática.
 - **Consolidación de Datos y Archivos bajo `app/public/data/` (`ddc-datos.json` y `data/ddc-planeamientos/`):** Unificados tanto el catálogo JSON (`app/public/data/ddc-datos.json`) como el árbol de paquetes curriculares (`app/public/data/ddc-planeamientos/`) dentro del directorio `app/public/data/`.
@@ -35,6 +43,7 @@ Memoria técnica del proyecto en `app/docs/` (Única Fuente de Verdad - SSOT).
 - **Ortografía RAE estricta en UI vs Sistema de Archivos:** Nombres visuales con tildes y numerales romanos normados (`II Ciclos`, `III Ciclo y Educación Diversificada`), manteniendo carpetas en disco limpias y compatibles con Apache/Linux.
 
 ## Aprendizajes y errores a evitar
+
 - Responder al modismo costarricense "dale viaje" con "¡Mae listo, pura vida, todo quedó excelente!".
 - **Regla Estricta Anti-Mojibake:** Forzar siempre UTF-8 sin BOM en scripts, lecturas, escrituras de archivos y metadatos; verificar que caracteres diacríticos (`á, é, í, ó, ú, ñ, Ñ, ¿, ¡, °`) no se corrompan por defaults de Windows/PowerShell.
 - **Regla Estricta de Control de Versiones:** NUNCA ejecutar `git commit` ni sincronizar (`git push`) de forma automática. Siempre implementar y verificar en local, y consultar/esperar la instrucción expresa de Chris antes de commitear y sincronizar.
@@ -43,4 +52,5 @@ Memoria técnica del proyecto en `app/docs/` (Única Fuente de Verdad - SSOT).
 - **Puertas de Calidad Pre-Commit (Quality Gate Enterprise):** Implementado protocolo de 3 capas en cascada al hacer commit (Guardrails -> Suite Completa + 20 Viewports -> Build < 300 KB), Git hook local `.git/hooks/pre-commit` y workflow de GitHub Actions `.github/workflows/ci.yml`.
 
 ## Próximos pasos
+
 - Validar las pruebas unitarias locales (`npm run test:unit`) del nuevo flujo de 4 pantallas y presentar el resultado a Chris y a la asesora de la DDC.
