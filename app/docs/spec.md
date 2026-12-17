@@ -1,5 +1,5 @@
 # ESPECIFICACIÓN TÉCNICA Y FUNCIONAL (SPEC.MD)
-## Sistema Repositorio Oficial de Planes Digitales Curriculares 2027
+## Sistema Repositorio Oficial de Plantillas de Planeamiento Didáctico 2027
 **Ministerio de Educación Pública de Costa Rica (MEP)**  
 **Dirección de Desarrollo Curricular (DDC)**  
 **Consejo Superior de Educación (CSE)**  
@@ -11,7 +11,8 @@
 | **Documento:** | `app/docs/spec.md` |
 | **Rol en el Proyecto:** | **Única Fuente de Verdad (SSOT - Single Source of Truth)** |
 | **Metodología:** | Spec-Driven Development (SDD) |
-| **Versión del Sistema:** | `1.0.1` (`[versión].[liberación].[compilado]`) |
+| **Versión del Sistema:** | `2.1.0` (`[versión].[liberación].[compilado]`) |
+| **Rama Activa:** | `ddc-planes-digitales-2.1.0` |
 | **Estado:** | Aprobado y Vigente |
 | **Repositorio:** | `producciongespro/ddc-planes-digitales` |
 
@@ -19,96 +20,82 @@
 
 ## 1. Contexto Institucional y Propósito
 
-El encabezado presenta tres secciones dentro del **App Shell** institucional: logo MEP a la izquierda, título principal «Repositorio de Planeamientos Curriculares» centrado (con su descripción curricular como ayuda flotante al pasar el puntero o enfocar con teclado), y los controles institucionales **Inicio**, **Acerca de** y **¡Califícame!** a la derecha. La aplicación opera en un único **Modo Claro Institucional Luminoso (`#FFFFFF`)** y guía a la persona docente a través de un **recorrido visual progresivo de 4 pantallas**: *1. Ofertas Educativas $\rightarrow$ 2. Asignaturas $\rightarrow$ 3. Grado $\rightarrow$ 4. Contenido Descargable*.
+El **Repositorio de Plantillas de Planeamiento Didáctico 2027** es una plataforma web institucional desarrollada para el Ministerio de Educación Pública de Costa Rica (MEP), concebida bajo la supervisión directa de la Dirección de Desarrollo Curricular (DDC) y aprobada por el Consejo Superior de Educación (CSE).
 
-### Coordinación de desarrollo
-El contrato operativo de agentes está en `app/docs/agents.md` bajo el estándar
-**«Roles Clave — Equipo de Desarrollo de Software de Élite»**. El Sponsor (Chris)
-toma las decisiones del producto y el agente principal coordina **doce perfiles
-especializados** (`product_manager`, `scrum_master`, `ux_designer`, `ui_designer`,
-`brand_marketing_designer`, `software_architect`, `frontend_developer`,
-`backend_developer`, `qa_engineer`, `software_tester`, `devops_sre`,
-`auditor_seguridad`) registrados en `.codex/config.toml` y definidos en `app/agents/`.
-Esta configuración es metadato de desarrollo fuera del código de producción.
-La delegación usa las herramientas del host, hereda permisos y modelo y exige
-asignación de archivos, espera de resultados y consolidación de evidencia.
-Mientras se realizan pruebas o cambios locales (sean pequeños, medianos o inclusive
-grandes) se ejecutan única y exclusivamente las pruebas unitarias (`npm run test:unit`
-con los subagentes correspondientes), sin ejecutar arneses ni guardrails; única y
-exclusivamente cuando Chris solicita ejecutar commit y sincronización en la nube,
-entran en juego todos los subagentes necesarios (`qa_engineer`, `software_tester`,
-`devops_sre` y `auditor_seguridad`) para ejecutar todas las pruebas, validaciones,
-arneses y guardrails antes del commit.
-No introduce backend ni procesos permanentes en el sitio.
+La aplicación opera dentro de un **App Shell** institucional con soporte completo para **Modo Claro y Modo Oscuro** (certificado WCAG 2.1 AA, detección automática de `prefers-color-scheme` y script anti-FOUC en `index.html`) y guía a la persona docente a través de un **flujo visual progresivo de 4 vistas** con estética CSS-First, efecto bisel interno (`.ddc-bevel-stage`) y el personaje guía institucional `libro.png`:
 
-### Integridad de archivos del catálogo
-Cada entrada de `archivos[]` debe corresponder a un archivo físico único. La
-`rutaDescarga` principal debe figurar entre esas entradas. La auditoría compara
-todos los archivos del árbol público con todos los anexos del JSON y rechaza
-archivos huérfanos, enlaces rotos y referencias duplicadas. Un registro puede
-tener varios ZIP sin aumentar el número de planeamientos.
-
-El **Repositorio Curricular Digital 2027** es una plataforma web oficial desarrollada para el Ministerio de Educación Pública de Costa Rica (MEP), concebida bajo la supervisión directa de la Dirección de Desarrollo Curricular (DDC).
+1. **`1- Ofertas educativas`** (`VistaOfertas.jsx`)
+2. **`2- Asignatura`** (`VistaAsignaturas.jsx`)
+3. **`3- Nivel`** (`VistaNivel.jsx`)
+4. **`4- Plantillas`** (`VistaPlantillas.jsx`)
 
 ### 1.1 Objetivo General
-Proveer a todo el cuerpo docente de Costa Rica un canal institucional centralizado, veloz, accesible y autónomo para la consulta visual guiada y descarga segura de los **197 planeamientos de estudio normados** para el ciclo lectivo 2027, aprobados por el Consejo Superior de Educación (CSE).
+Proveer a todo el cuerpo docente de Costa Rica un canal institucional centralizado, veloz, accesible y autónomo para la consulta visual guiada y descarga segura de las plantillas oficiales de planeamiento didáctico y orientaciones de aplicación para el curso lectivo 2027.
 
-### 1.2 Alcance del Repositorio
-- **Total de Planeamientos Oficiales:** Exactamente 197 paquetes curriculares normados (207 archivos ZIP).
-- **Formato de Entrega:** Archivos empaquetados en `.zip` (y soporte futuro para `.pdf`, `.docx`, `.xlsx`).
-- **Soporte Multi-archivo:** Cada registro curricular puede contener uno o múltiples archivos complementarios (planes principales, anexos, guías de mediación pedagógica, plantillas).
-- **Cobertura Territorial:** Diseñado para funcionar de manera fluida en cualquier centro educativo del país, incluso bajo redes con ancho de banda limitado o intermitente.
+### 1.2 Alcance del Catálogo Real 2027
+- **Registros Curriculares Oficiales:** 226 registros en `app/public/assets/data/ddc-datos.json` distribuidos en las 7 Ofertas Educativas de la DDC (incluyendo registros de Orientaciones Generales por oferta).
+- **Documentos Disponibles:** 217 archivos oficiales en formatos `.zip` (182), `.docx` (15), `.pdf` (12) y `.7z` (8).
+- **Soporte Multi-archivo y Empaquetado en Navegador:** Cada nivel curricular puede contener uno o múltiples archivos. Cuando un nivel dispone de 2 o más archivos verificados, el sistema permite descargarlos en un único paquete `.zip` generado dinámicamente en el navegador (`fflate`, modo *store* sin recomprimir).
+- **Cobertura Territorial:** Diseñado como aplicación 100% estática y portable (`base: './'`) para funcionar en la raíz o en cualquier subcarpeta de Apache/NGINX, incluso bajo redes con ancho de banda limitado o intermitente.
+
+### 1.3 Coordinación de Desarrollo
+El contrato operativo del equipo de 12 roles especializados está documentado en `app/docs/agents.md`. El Sponsor (Chris) toma las decisiones del producto y autoriza de forma exclusiva los commits y despliegues (`git commit` / `git push`).
+
+- **Trabajo y pruebas en local:** Durante cambios pequeños, medianos o grandes se ejecutan única y exclusivamente las pruebas unitarias (`npm run test:unit` o suite unitaria específica).
+- **Pre-Commit y Sincronización en la nube:** Única y exclusivamente cuando el Sponsor solicita ejecutar commit y sincronización, se ejecutan `npm run lint`, `npm run format:check`, `npm run audit:guardrails`, `npm test` y `npm run build`.
 
 ---
 
 ## 2. Requisitos Funcionales (RF)
 
 ### RF-01: Carga Asíncrona Desacoplada del Catálogo Curricular
-- **Descripción:** La aplicación no empaqueta los datos dentro del bundle JavaScript de React. Consulta el archivo `/data/ddc-datos.json` como una API estática externa al iniciar.
+- **Descripción:** La aplicación no empaqueta el catálogo dentro del bundle JavaScript de React. Consulta `assets/data/ddc-datos.json` de forma asíncrona al iniciar, resolviendo la ruta mediante `resolverRutaPublica('assets/data/ddc-datos.json')` (`import.meta.env.BASE_URL`).
 - **Comportamiento:**
-  - Ejecuta un `fetch('/data/ddc-datos.json?_t=[timestamp]', { cache: 'no-cache' })`.
-  - Permite la actualización en caliente ("hot-update") de materias, rutas o anexos directamente en el servidor sin necesidad de recompilar la aplicación (`npm run build`).
-  - Si la petición es exitosa, inicializa el catálogo en memoria sin estadísticas de uso.
+  - Ejecuta `fetch(url, { cache: 'no-cache' })` con revalidación estándar HTTP/ETag (sin query string `?_t=`).
+  - Permite actualizar materias, rutas o anexos directamente en el servidor sin recompilar la aplicación (`npm run build`).
+  - Valida que la respuesta sea HTTP OK y un arreglo JSON válido; en caso contrario lanza un error descriptivo en español.
 
 ### RF-02: Pantalla de Carga Institucional (Splash Screen) y Resiliencia de Red
-- **Descripción:** Mientras los datos son consultados por red, la interfaz muestra una pantalla de bienvenida institucional a pantalla completa.
+- **Descripción:** Mientras el catálogo se consulta por red, la interfaz muestra `SplashScreen.jsx` a pantalla completa.
 - **Comportamiento:**
-  - En una carga exitosa, el splash inicial permanece visible al menos cuatro segundos desde el inicio de la consulta; una red lenta puede prolongarlo. Los errores aparecen tan pronto como se detectan.
-  - Despliega el isotipo curricular provisional (escudo y libro académico en SVG MEP · DDC 2027), spinner de doble anillo giratorio y leyendas oficiales.
-  - En caso de falla en la conexión (error 404, 500 o caída de red), conmuta automáticamente a una vista de contingencia con mensaje amigable y botón **"Reintentar conexión"**.
+  - Mantiene una permanencia mínima de **1200 ms** en carga exitosa para evitar parpadeos; una red lenta puede prolongarla. Los errores aparecen tan pronto como se detectan.
+  - Muestra el título oficial **`Plantillas de Planeamiento Didáctico`**, el personaje institucional `libro.png` y un indicador de carga accesible.
+  - Ante cualquier falla de red o HTTP (404, 500, offline), conmuta a una vista de contingencia con mensaje claro en español y el botón **"Reintentar conexión"**.
 
-### RF-03: Flujo Visual Guiado en 4 Pantallas Progresivas (Cero Buscador de Texto)
-- **Descripción:** En lugar de una tabla general con caja de búsqueda o filtros de columna, el sistema guía a la persona docente a través de **4 pantallas sucesivas de selección visual** que siempre se recorren en su totalidad (incluso cuando en algún paso intermedio exista una única opción):
-  1. **Vista 1 — `Ofertas Educativas`:** Muestra en el centro la ilustración redimensionable de la persona docente con su bolso (`/assets/images/profe.png`) y alrededor los **7 botones 3D** correspondientes a las Ofertas Educativas Oficiales.
-  2. **Vista 2 — `Asignaturas`:** Al seleccionar una Oferta Educativa, muestra en el centro la ilustración del bolso pedagógico (`/assets/images/bolso.png`) con la insignia de la Oferta elegida debajo, y alrededor únicamente los botones 3D de las **Asignaturas** que pertenecen a esa oferta (ordenadas alfabéticamente según el idioma español).
-  3. **Vista 3 — `Grado`:** Al seleccionar una Asignatura, muestra en el centro la ilustración del cuaderno espiral (`/assets/images/cuaderno.png`) con el **nombre de la Asignatura impreso dinámicamente en mayúsculas sobre la portada**, y alrededor únicamente los botones 3D de los **Grados / Niveles / Subáreas** aplicables (ordenados por progresión académica: *Materno Infantil, Interactivo II, Transición, Grupo Heterogéneo*, seguidos de *1° a 12° año* en orden numérico, y las demás subáreas en orden alfabético español).
-  4. **Vista 4 — `Contenido`:** Al seleccionar un Grado, presenta la tabla oficial titulada **`CONTENIDO DESCARGABLE`** con los archivos disponibles para ese planeamiento.
+### RF-03: Flujo Visual Guiado en 4 Vistas y Salto de Niveles Virtuales
+- **Descripción:** La navegación curricular está orquestada por `CatalogoFlujo.jsx` y `useNavegacionCatalogo.js` sin buscador de texto ni filtros de columna:
+  1. **Vista 1 (`1- Ofertas educativas` — `VistaOfertas.jsx`):** Presenta los botones de las 7 Ofertas Educativas ordenados según `ORDEN_OFERTAS_CODIGO` con su paleta WCAG AA e íconos SVG (`OfertaIcon`), junto al personaje `libro.png` y el globo de diálogo `Paso 1 de 4`.
+  2. **Vista 2 (`2- Asignatura` — `VistaAsignaturas.jsx`):** Muestra las asignaturas de la oferta seleccionada (excluyendo registros `esOrientaciones`), ordenadas alfabéticamente en español (`es`), con su ícono `AsignaturaIcon` y globo `Paso 2 de 4 • Seleccione la asignatura correspondiente`.
+     - **Botón `Orientaciones Generales`:** Si la oferta cuenta con un registro `esOrientaciones: true` (carpeta `orientaciones`), despliega debajo del personaje el botón **`Orientaciones Generales`** (enlace directo en nueva pestaña `target="_blank" rel="noopener noreferrer"` si tiene archivo, o botón deshabilitado `Orientaciones (próximamente)` si aún no posee documento).
+  3. **Vista 3 (`3- Nivel` — `VistaNivel.jsx`):** Muestra los niveles/grados aplicables ordenados por progresión académica oficial (`ordenarGrados`: Preescolar → 1° a 12° año → orden alfabético español) y globo `Paso 3 de 4 • Seleccione el nivel correspondiente`.
+     - **Salto de Niveles Virtuales:** Cuando una asignatura tiene como único grado un nivel virtual (`'Nivel Único'` o `'Multigrado / Unidocente'`), `useNavegacionCatalogo.js` salta automáticamente la Vista 3 y lleva directo a la Vista 4 (`4- Plantillas`). Al retroceder (`Escape` o píldora `Volver a:`), regresa directamente a la Vista 2 sin quedar atrapado en el nivel virtual.
+  4. **Vista 4 (`4- Plantillas` — `VistaPlantillas.jsx`):** Presenta la tabla **`PLANTILLAS DESCARGABLES`** con los documentos del nivel seleccionado y globo `Paso 4 de 4 • Descargue las plantillas oficiales`.
 
-### RF-04: Barra Discreta de Migas de Pan (`Breadcrumbs`) y Retorno Rápido
-- **Descripción:** En la parte superior de cada ventana se presenta el título de la etapa actual a la izquierda y, a la derecha, una barra discreta de navegación curricular (`<nav aria-label="Ruta de navegación curricular">`).
+### RF-04: Barra Superior de Navegación (`StageTopBar.jsx`) y Retorno Rápido
+- **Descripción:** En la parte superior del escenario `.ddc-bevel-stage`, `StageTopBar.jsx` muestra la pestaña de la etapa actual (`1- Ofertas educativas`, `2- Asignatura`, `3- Nivel`, `4- Plantillas`) y las píldoras clicables **`Volver a:`** con el color exacto de cada selección (`[Oferta]`, `[Asignatura]`, `[Nivel]`, omitiendo niveles virtuales).
 - **Comportamiento:**
-  - En las Vistas 2, 3 y 4 ofrece el botón **`← Volver`** (para regresar un paso atrás, también activable con la tecla `Escape`) y los eslabones clicables de las migas de pan (`Ofertas Educativas › [Oferta] › [Asignatura] › [Grado]`).
-  - Adicionalmente, el botón **`Inicio`** en el `Header` permite restablecer la navegación a la Vista 1 (`Ofertas Educativas`) en cualquier momento.
+  - Al cambiar de paso, el foco se traslada automáticamente al encabezado del paso (`headingRef`) y se anuncia mediante una región `aria-live="polite"`.
+  - La tecla `Escape` retrocede un paso (cuando no hay un modal abierto).
+  - Hacer clic sobre la banda azul del `Header` restablece la navegación a la Vista 1 (`resetKey`).
 
-### RF-05: Tabla `CONTENIDO DESCARGABLE`, Descarga Individual y Botón «Descargar todo»
-- **Descripción:** En la Vista 4 (`Contenido`), los documentos del planeamiento seleccionado se presentan en una tabla de dos columnas acompañada de un botón maestro de descarga total debajo de la tabla.
+### RF-05: Validación `HEAD`, Descarga Individual y Paquete ZIP Único en Navegador
+- **Descripción:** En la Vista 4 (`VistaPlantillas.jsx`), antes de habilitar los enlaces de descarga, el componente verifica en tiempo real la existencia física de los archivos declarados (excepto en entorno `MODE === 'test'`).
 - **Comportamiento:**
-  - **Tabla de 2 columnas (`CONTENIDO DESCARGABLE`):** La columna izquierda muestra el nombre del archivo y la columna derecha presenta el botón de descarga individual con el formato, tamaño legible y flecha (`ZIP (1.1 KB) ↓`).
-  - **Botón «Descargar todo» debajo de la tabla:** Ubicado inmediatamente debajo de la tabla, alineado a la derecha en escritorio y a ancho completo en móvil. Permite descargar el archivo o la totalidad de los archivos del planeamiento (despachándolos de forma escalonada con intervalos de 350 ms cuando son múltiples archivos e informando mediante un aviso accesible `role="status"` que el navegador puede solicitar permiso para descargas múltiples).
+  - **Validación `HEAD`:** Ejecuta `fetch(resolverRutaPublica(arch.ruta), { method: 'HEAD', cache: 'no-store' })` para cada archivo y descarta respuestas fallidas o respuestas HTML de fallback (`content-type: text/html`), mostrando únicamente los documentos realmente disponibles.
+  - **Descarga Individual:** Cada fila muestra el nombre del archivo y un botón con su formato y tamaño legible (ej. `ZIP (1.2 MB)`, `PDF (450 KB)`, `DOCX (120 KB)`).
+  - **Descarga Masiva (`Descargar todo (N)`):** Visible cuando existen **2 o más documentos disponibles**. Gestionada por `useDescargas.js`, descarga los archivos y genera en memoria un único archivo `.zip` mediante `fflate` (`zipSync`, modo *store* sin recomprimir) con nombre normalizado `<nivel-limpio>_<DD-MM-YYYY>_<HH-MM>.zip`, informando el progreso mediante un aviso accesible `role="status"`.
 
-### RF-06: Botones 3D 100% Dinámicos en CSS + SVG (`<PillButton3D />`)
-- **Descripción:** Todos los botones de Ofertas, Asignaturas, Grados y «Descargar todo» se generan dinámicamente mediante CSS y SVG vectorial nativo (`Icons.jsx`), sin utilizar imágenes PNG estáticas de botones.
+### RF-06: Encabezado (`Header.jsx`), Pie de Página (`Footer.jsx`) y Modal `Acerca de` (`AboutModal.jsx`)
+- **Header (`Header.jsx`):** Banda azul institucional esculpida en CSS con logo MEP, título oficial **`Plantillas de Planeamiento Didáctico`** (clic vuelve a Vista 1; sin botón `Inicio`), controles apilados **`Oscuro`/`Claro`** y **`Acerca de`**, y botón **`¡Califícame!`** a la derecha.
+- **Footer (`Footer.jsx`):** 100% CSS dividido en 3 secciones: izquierda `©2026 - Dirección de Desarrollo Curricular (DDC).`, centro correo `direccion.curricular@mep.go.cr` (`mailto:`), derecha `• Planeamiento 2027`.
+- **Modal `Acerca de` (`AboutModal.jsx`):** Implementado con `<dialog>` nativo accesible (`showModal()` + fallback JSDOM, foco inicial en «Aceptar», retorno de foco al disparador y protección anti-doble disparo en `Escape`). Contiene las secciones oficiales 2027 (*Propósito del Repositorio*, *Dirección de Desarrollo Curricular (DDC)*, *¿Qué encontrará en este repositorio?* con tarjeta única *Paquetes Oficiales ZIP*, *Aprobación Legal y Vigencia* CSE y sección **Créditos** del equipo).
+
+### RF-07: Modo Claro y Modo Oscuro Institucional (WCAG 2.1 AA)
+- **Descripción:** Gestionado por `useTheme.js` y variables CSS en `src/index.css` + `src/theme/paleta.js`.
 - **Comportamiento:**
-  - Cada botón presenta cuerpo con gradiente luminoso, bisel inferior 3D presionable, medallón circular blanco traslúcido a la izquierda (con el icono relativo a la Oferta/Asignatura o el numeral del Grado `1°`..`11°`) y texto blanco nítido alimentado en vivo desde `/data/ddc-datos.json`.
-
-### RF-09: Lienzo Único en Modo Claro Institucional Luminoso (`#FFFFFF`)
-- **Descripción:** La aplicación opera de forma estandarizada en **Modo Claro Institucional (`#FFFFFF`)** sin interruptor de modo oscuro.
-- **Comportamiento:**
-  - Garantiza la fusión perfecta e invisible del fondo blanco de las 3 ilustraciones centrales (`profe.png`, `bolso.png`, `cuaderno.png`) con el escenario central y el máximo contraste de los botones 3D.
-
-### RF-10: Modales y Controles Institucionales
-- **Acerca de (`AboutModal.jsx`):** Muestra el contexto normativo, créditos institucionales de la DDC y directrices del CSE.
-- **¡Califícame!:** Enlace oficial al formulario de evaluación del servicio del MEP.
+  - Detecta la preferencia del sistema (`prefers-color-scheme`) si no existe selección guardada en `localStorage`.
+  - Un script inline en `app/index.html` aplica la clase `.dark` antes del primer pintado para evitar parpadeo (FOUC).
+  - Todos los colores de `PALETA_OFERTAS`, `PALETA_DINAMICA` y controles interactivos cumplen contraste mínimo **4.5:1** (verificado automáticamente en `contraste.test.js`).
 
 ---
 
@@ -116,43 +103,46 @@ Proveer a todo el cuerpo docente de Costa Rica un canal institucional centraliza
 
 | Identificador | Requisito | Criterio de Aceptación |
 | :--- | :--- | :--- |
-| **RNF-01** | **Arquitectura App Shell y Responsividad Fluida** | Header fijo (`z-20`), Footer fijo (`z-20`). El desplazamiento vertical ocurre en el cuerpo central (`flex-1 overflow-y-auto bg-white`). Las 3 ilustraciones centrales (`profe.png`, `bolso.png`, `cuaderno.png`) y la tipografía sobre el cuaderno escalan fluidamente (`clamp()`) según el tamaño de pantalla sin desbordamiento horizontal entre 320px y 4K. |
-| **RNF-02** | **Rendimiento y Peso** | El bundle JavaScript final compilado (`dist/assets/*.js`) no debe exceder los 300 KB. El tiempo de carga interactivo (LCP) debe ser inferior a 1.2 segundos sobre conexiones estándar. |
-| **RNF-03** | **Portabilidad y Despliegue** | 100% estático. Debe ejecutarse de manera idéntica en Apache, NGINX, Azure Static Web Apps, AWS S3, IIS o GitHub Pages sin requerir motores PHP, Node.js ni bases de datos en el servidor de producción. |
-| **RNF-04** | **Tratamiento y Accesibilidad** | Redacción formal dirigida al usuario mediante tratamiento de respeto de «usted» (*«seleccione»*, *«consulte»*, *«descargue»*). Contraste de colores apto para estándar WCAG AA y Ley 7600. |
-| **RNF-05** | **Dualidad Ortográfica Estricta** | **En la Interfaz (UI):** Respeto riguroso de la ortografía RAE con todas las tildes y diacríticos oficiales (*Matemática*, *Educación Cívica*, *Sétimo*, *II Ciclos*, etc.). **En el Sistema de Archivos / Rutas:** Carpetas y nombres en disco limpios, sin tildes ni caracteres conflictivos para compatibilidad con servidores Linux/Apache. |
-| **RNF-06** | **Blindaje Anti-Mojibake y UTF-8** | Todos los archivos de código, marcado, estilos y datos deben persistirse estrictamente en **UTF-8 sin BOM**. Todo script o tool debe forzar explícitamente `encoding: utf8` para impedir la corrupción de caracteres (`Ã¡`, `Ã©`, `Ã±`). |
-| **RNF-07** | **Certificación Multi-Pantalla (20 Viewports)** | Layout certificado bajo una matriz exhaustiva de 20 resoluciones comerciales estándar (desde móviles plegables de 320px hasta monitores 4K de 3840px, pasando por tablets, netbooks escolares y pizarras interactivas de aula) sin quiebre de componentes. |
+| **RNF-01** | **Arquitectura App Shell y Responsividad Fluida** | Header fijo (`flex-shrink-0 z-20`), Footer fijo (`flex-shrink-0 z-20`). El desplazamiento vertical ocurre en el contenedor interno de cada vista; cero desbordamiento horizontal entre 320px y 4K. |
+| **RNF-02** | **Rendimiento y Peso** | Bundle JavaScript principal compilado (`dist/assets/*.js`) < 300 KB. Carga rápida con revalidación HTTP estándar. |
+| **RNF-03** | **Portabilidad y Despliegue** | 100% estático con `base: './'` en Vite. Funciona en la raíz o en cualquier subcarpeta de Apache/NGINX sin motores PHP, Node.js ni bases de datos en producción. Incluye `public/.htaccess` con cabeceras de seguridad (CSP, `nosniff`, `Referrer-Policy`) y políticas de caché. |
+| **RNF-04** | **Tratamiento y Accesibilidad** | Redacción formal en tratamiento de «usted» (*«seleccione»*, *«descargue»*). Cumplimiento WCAG 2.1 AA y Ley 7600 verificado con `contraste.test.js`, `a11y.test.jsx` (`vitest-axe`) y `sensory.test.jsx`. |
+| **RNF-05** | **Dualidad Ortográfica Estricta** | **En UI:** ortografía RAE estricta con tildes y numerales romanos (*Matemática*, *Educación Cívica*, *Sétimo*, *I y II Ciclos*). **En disco / rutas:** carpetas y archivos normalizados en `kebab-case` POSIX sin tildes ni espacios (`normalizar-estructura-fisica.mjs`). |
+| **RNF-06** | **Blindaje Anti-Mojibake y UTF-8** | Todos los archivos de código, datos y documentación en **UTF-8 sin BOM** y saltos LF (`.editorconfig`). |
+| **RNF-07** | **Certificación Multi-Pantalla (20 Viewports)** | Layout auditado en pre-commit contra 20 resoluciones comerciales (320px a 3840px) en `responsive.test.jsx`. |
+| **RNF-08** | **Calidad Estática y Tipado JSDoc** | ESLint 9 (`react`, `react-hooks`, `jsx-a11y`, `react-refresh`), Prettier y `jsconfig.json` con `checkJs` ejecutados en CI sobre Node 22 LTS. |
 
 ---
 
 ## 4. Contrato de Datos (Data Schema)
 
-El archivo `app/public/data/ddc-datos.json` es la única fuente de verdad taxonómica.
+El archivo `app/public/assets/data/ddc-datos.json` es la única fuente de verdad taxonómica del catálogo y se genera/actualiza a partir de la estructura física mediante `app/scripts/generate-catalog-2027.mjs` y `app/scripts/normalizar-estructura-fisica.mjs`.
 
-### 4.1 Definición TypeScript / Schema de Cada Registro Curricular
+### 4.1 Estructura de Cada Registro Curricular
 
 ```typescript
 interface ArchivoCurricular {
-  nombre: string;          // Ej: "plan-interactivo-i.zip"
-  tipo: string;            // Ej: "ZIP", "PDF", "DOCX"
-  ruta: string;            // Ruta web relativa accesible: "/data/ddc-planeamientos/preescolar/interactivo-i/plan-interactivo-i.zip"
-  tamanoBytes: number;     // Tamaño exacto en bytes (ej: 1057)
-  tamanoLegible: string;   // Tamaño formateado para el docente (ej: "1.0 KB", "2.4 MB")
+  nombre: string;          // Nombre visible o del archivo (ej. "matematica-primer-ano.zip")
+  tipo: string;            // Formato en mayúsculas: "ZIP" | "PDF" | "DOCX" | "7Z"
+  ruta: string;            // Ruta web relativa normalizada: "/assets/data/ddc-planeamientos/..."
+  tamanoBytes: number;     // Tamaño exacto en bytes
+  tamanoLegible: string;   // Tamaño formateado (ej. "1.2 MB", "450 KB")
 }
 
 interface PlaneamientoCurricular2027 {
-  id: string;                  // Identificador oficial único (Ej: "DDC-2027-001")
-  ofertaCodigo: string;        // Código normalizado (Ej: "PREESCOLAR", "I-II-CICLOS", "III-DIVERSIFICADA")
-  ofertaNombre: string;        // Nombre visual institucional oficial (Ej: "Educación Preescolar")
-  ofertaBadgeColor: string;    // Color temático Tailwind (Ej: "amber", "emerald", "blue", "indigo", "rose", "cyan", "violet")
-  asignatura: string;          // Nombre de la asignatura o área curricular (Ej: "Educación Cívica", "Matemática")
-  grado: string;               // Nivel o grado académico (Ej: "Primer Año (1°)", "Sétimo Año (7°)")
-  rutaRelativa: string;        // Subruta física dentro de ddc-planeamientos (Ej: "preescolar/interactivo-i")
-  archivos: ArchivoCurricular[]; // Lista de todos los archivos disponibles para esta materia
-  archivoPrincipal: string;    // Nombre del archivo representativo primario
-  rutaDescarga: string;        // Ruta web de descarga del archivo principal (Ej: "/data/ddc-planeamientos/preescolar/interactivo-i/plan-interactivo-i.zip")
-  vigencia: string;            // Ciclo de vigencia oficial ("2027")
+  id: string;                    // Identificador único (ej. "DDC-2027-001")
+  ofertaCodigo: string;          // "PREESCOLAR" | "I-II-CICLOS" | "III-DIVERSIFICADA" | "EPJA" | "ESPECIAL" | "INTERCULTURAL" | "UNIDOCENTES"
+  ofertaNombre: string;          // Nombre visual institucional oficial
+  ofertaBadgeColor: string;      // Color temático ("amber" | "blue" | "indigo" | "emerald" | "purple" | "rose" | "teal")
+  asignatura: string;            // Nombre de la asignatura o área curricular
+  grado: string;                 // Nivel/grado académico o nivel virtual ("Nivel Único", "Multigrado / Unidocente")
+  esOrientaciones?: boolean;     // true cuando corresponde al documento de Orientaciones Generales de la oferta
+  rutaRelativa: string;          // Subruta normalizada dentro de ddc-planeamientos
+  archivos: ArchivoCurricular[]; // Lista de archivos disponibles para este nivel
+  archivoPrincipal: string;      // Nombre del archivo representativo principal
+  rutaDescarga: string;          // Ruta web del archivo principal
+  descargas?: number;            // Metadato numérico heredado (no mostrado como estadística en UI)
+  vigencia: string;              // Ciclo lectivo de vigencia ("2027")
 }
 ```
 
@@ -160,33 +150,26 @@ interface PlaneamientoCurricular2027 {
 
 ## 5. Taxonomía Oficial de las 7 Ofertas Educativas de la DDC
 
-| # | Código | Oferta Curricular Oficial | Tema Visual 3D | Distribución de Registros |
-| :---: | :--- | :--- | :---: | :--- |
-| **1** | `PREESCOLAR` | **Educación Preescolar** | Ámbar Dorado (`amber`) | Materno Infantil (Interactivo I), Interactivo II, Transición y Grupo Heterogéneo. |
-| **2** | `I-II-CICLOS` | **I y II Ciclos** | Verde Vivo (`green`) | Primaria regular de 1° a 6° año (13 asignaturas básicas y complementarias). |
-| **3** | `III-DIVERSIFICADA` | **III Ciclo y Educación Diversificada** | Violeta Real (`violet`) | Secundaria Académica y Técnica de 7° a 11° año (21 asignaturas). |
-| **4** | `EPJA` | **Educación de Personas Jóvenes y Adultas (EPJA)** | Azul Océano (`ocean`) | Orientaciones y guías modulares para IPEC y CINDEA (7 asignaturas). |
-| **5** | `ESPECIAL` | **Educación Especial** | Magenta Inclusivo (`magenta`) | Centros Especiales, Aula Integrada, Audición y Lenguaje, PNV y Primera Infancia. |
-| **6** | `INTERCULTURAL` | **Educación Intercultural** | Turquesa (`teal`) | Culturas y Lenguas Indígenas oficiales: Bribri, Cabécar, Boruca y Ngäbe-Buglé. |
-| **7** | `UNIDOCENTES` | **Escuelas Unidocentes** | Naranja Terracota (`orange`) | Programas multigrado adaptados de 1° a 6° año de primaria rural (11 asignaturas). |
+| # | Código | Oferta Curricular Oficial | Registros en Catálogo Real 2027 |
+| :---: | :--- | :--- | :---: |
+| **1** | `PREESCOLAR` | **Educación Preescolar** | 7 |
+| **2** | `I-II-CICLOS` | **I y II Ciclos** | 85 |
+| **3** | `III-DIVERSIFICADA` | **III Ciclo y Educación Diversificada** | 92 |
+| **4** | `EPJA` | **Educación para Personas Jóvenes y Adultas** | 10 |
+| **5** | `ESPECIAL` | **Educación Especial** | 17 |
+| **6** | `INTERCULTURAL` | **Educación Intercultural** | 2 |
+| **7** | `UNIDOCENTES` | **Unidocentes** | 13 |
 
-**Total Auditado:** 197 carpetas y registros oficiales (207 paquetes ZIP).
+**Total en Catálogo Real 2027 (`ddc-datos.json`):** 226 registros curriculares y 216 archivos descargables.
 
 ---
 
-## 6. Guardrails y Reglas Inquebrantables del Arnés
+## 6. Guardrails y Reglas Inquebrantables
 
-Estas reglas son obligatorias y no pueden ser alteradas por ningún desarrollador ni agente autónomo de IA:
-
-1. **PROHIBIDO EL USO DE BACKEND DINÁMICO (PHP / NODE RUNTIME):**
-   - El aplicativo debe permanecer 100% estático. No se permite reincorporar endpoints PHP ni dependencias que requieran un servidor de aplicaciones en tiempo de ejecución.
-2. **PROHIBIDO ACOPLAR EL CATÁLOGO AL BUNDLE:**
-   - No se permite importar `ddc-datos.json` directamente en archivos `.js`/`.jsx` de React. El catálogo siempre debe obtenerse mediante `fetch('/data/ddc-datos.json')`.
-3. **REGLA ESTRICTA DE CONTROL DE VERSIONES (GIT):**
-   - **NUNCA** ejecutar `git commit` ni `git push` de manera automática. Todas las tareas deben validarse primero en local y esperar la autorización explícita de Chris antes de sincronizar con el repositorio remoto.
-4. **BLINDAJE DE CODIFICACIÓN UTF-8 SIN BOM:**
-   - Cualquier archivo generado o editado debe garantizar codificación UTF-8 sin BOM para prevenir el mojibake.
-5. **PRESERVACIÓN DEL APP SHELL:**
-   - El Header y Footer deben permanecer fijos en la pantalla (`flex-shrink-0 z-20`). El desplazamiento vertical principal ocurre en el área de contenido (`flex-1 overflow-y-auto`); ninguna de las 4 vistas debe causar desbordamiento horizontal de la página.
-6. **ÚNICA FUENTE DE VERDAD (SSOT):**
-   - Cualquier cambio en la arquitectura, requisitos o estructura debe actualizarse prioritariamente en `app/docs/spec.md` y documentarse en `app/docs/MEMORY.md`.
+1. **100% Estático en Producción:** Prohibido introducir backend dinámico (PHP, Node runtime o bases de datos) en el sitio publicado.
+2. **Desacople del Catálogo:** Prohibido importar `ddc-datos.json` directamente en el bundle de React; siempre debe consultarse mediante `fetch()`.
+3. **Control de Versiones Estricto:** Nunca ejecutar `git commit` ni `git push` de forma automática sin autorización expresa del Sponsor.
+4. **Codificación UTF-8 sin BOM:** Todo archivo creado o modificado debe guardarse en UTF-8 sin BOM para evitar mojibake.
+5. **Preservación del App Shell y WCAG AA:** Header y Footer fijos, cero desbordamiento horizontal y contraste mínimo 4.5:1 en Modo Claro y Oscuro.
+6. **Datos Físicos fuera de Git:** Nunca versionar archivos físicos de planeamientos ni paquetes ZIP en Git; únicamente se versiona `app/public/assets/data/ddc-datos.json`.
+7. **Única Fuente de Verdad (SSOT):** Todo cambio arquitectónico o funcional relevante debe reflejarse en `app/docs/spec.md`, `app/docs/MEMORY.md` y `app/docs/CHANGELOG.md`.

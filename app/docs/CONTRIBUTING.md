@@ -7,5 +7,5 @@
    - Guardar todos los archivos en **UTF-8 sin BOM** y saltos de línea LF (ver `.editorconfig`).
    - Mantener los textos de la interfaz en tratamiento formal de usted y con ortografía RAE.
    - Mantener las rutas de archivos y carpetas en `kebab-case` sin tildes ni espacios.
-4. **Datos físicos:** nunca subir a Git carpetas físicas de planeamientos, archivos PDF de plantillas ni paquetes ZIP. Únicamente se versiona `app/public/data/ddc-datos.json`.
+4. **Datos físicos:** nunca subir a Git carpetas físicas de planeamientos, archivos PDF de plantillas ni paquetes ZIP. Únicamente se versiona `app/public/assets/data/ddc-datos.json`.
 5. **Pruebas:** ejecutar `npm run test:unit` durante el desarrollo local y `npm test` + `npm run build` antes de preparar un commit.

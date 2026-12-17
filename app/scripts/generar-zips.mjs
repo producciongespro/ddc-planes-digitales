@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
  * Genera un único paquete ZIP (modo store, sin recomprimir) por cada registro
- * de `public/data/ddc-datos.json` que tenga 2 o más archivos.
+ * de `public/assets/data/ddc-datos.json` que tenga 2 o más archivos.
  *
- * - Los ZIP se guardan en `public/data/zips/` (ignorado por Git).
+ * - Los ZIP se guardan en `public/assets/data/zips/` (ignorado por Git).
  * - Actualiza únicamente el campo `zip: { nombre, ruta, tamanoBytes, tamanoLegible }`
- *   en `public/data/ddc-datos.json` cuando corresponde.
+ *   en `public/assets/data/ddc-datos.json` cuando corresponde.
  * - Es incremental: si el ZIP ya existe y es más reciente que todos sus archivos
  *   fuente, no lo regenera.
  *
@@ -21,8 +21,8 @@ import { formatearTamano } from '../src/utils/formato.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const appRoot = path.resolve(__dirname, '..');
 const publicDir = path.join(appRoot, 'public');
-const catalogPath = path.join(publicDir, 'data', 'ddc-datos.json');
-const zipsDir = path.join(publicDir, 'data', 'zips');
+const catalogPath = path.join(publicDir, 'assets', 'data', 'ddc-datos.json');
+const zipsDir = path.join(publicDir, 'assets', 'data', 'zips');
 
 function crearZipStore(archivosFisicos, destinoZip) {
   return new Promise((resolve, reject) => {
@@ -79,7 +79,7 @@ async function main() {
 
     const nombreZip = `${item.id.toLowerCase()}.zip`;
     const destinoZip = path.join(zipsDir, nombreZip);
-    const rutaWeb = `/data/zips/${nombreZip}`;
+    const rutaWeb = `assets/data/zips/${nombreZip}`;
 
     const maxMtimeFuente = Math.max(...archivosFisicos.map((a) => fs.statSync(a.rutaFisica).mtimeMs));
     const zipVigente = fs.existsSync(destinoZip) && fs.statSync(destinoZip).mtimeMs >= maxMtimeFuente;

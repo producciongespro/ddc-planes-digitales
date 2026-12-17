@@ -16,7 +16,7 @@ const mockPlanes = [
       {
         nombre: 'plan-transicion.pdf',
         tipo: 'PDF',
-        ruta: '/data/ddc-planeamientos/preescolar/transicion/plan-transicion.pdf',
+        ruta: '/assets/data/ddc-planeamientos/preescolar/transicion/plan-transicion.pdf',
         tamanoLegible: '1.0 KB'
       }
     ]

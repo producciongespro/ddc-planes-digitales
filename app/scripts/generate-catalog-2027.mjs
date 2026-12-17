@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const appDir = path.resolve(__dirname, '..');
-const baseDir = path.join(appDir, 'public', 'data', 'ddc-planeamientos');
-const outputJsonPath = path.join(appDir, 'public', 'data', 'ddc-datos.json');
+const baseDir = path.join(appDir, 'public', 'assets', 'data', 'ddc-planeamientos');
+const outputJsonPath = path.join(appDir, 'public', 'assets', 'data', 'ddc-datos.json');
 
 const OFERTA_META = {
   '1.PREESCOLAR': {
@@ -59,7 +59,9 @@ const SIGLAS = new Map([
   ['sapec', 'SAPEC'],
   ['mep', 'MEP'],
   ['ddc', 'DDC'],
-  ['steam', 'STEAM']
+  ['steam', 'STEAM'],
+  ['cindea', 'CINDEA'],
+  ['ipec', 'IPEC']
 ]);
 
 function limpiarPrefijo(nombre = '') {
@@ -85,9 +87,20 @@ function toTitleCaseEs(texto = '') {
 }
 
 function normalizarGrado(rawDirName = '', relDir = '') {
-  // Caso puntual detectado: 5.DÉCIMO en Música (Secundaria) corresponde a Undécimo Año (11°)
-  if (relDir.endsWith('EDUCACIÓN MUSICAL/5.DÉCIMO')) {
+  // Caso puntual detectado: 5.DÉCIMO en Música e Italiano (Secundaria) corresponde a Undécimo Año (11°)
+  if (
+    /EDUCACI[ÓO]N MUSICAL\/5\.D[ÉE]CIMO$/i.test(relDir) ||
+    /ITALIANO\/5\.D[ÉE]CIMO$/i.test(relDir)
+  ) {
     return 'Undécimo Año (11°)';
+  }
+
+  // Niveles EPJA CINDEA/IPEC
+  if (/nivel[_-]ii[_-]cindea[_-]ipec/i.test(rawDirName)) {
+    return 'Nivel II (CINDEA / IPEC)';
+  }
+  if (/nivel[_-]iii[_-]cindea[_-]ipec/i.test(rawDirName)) {
+    return 'Nivel III (CINDEA / IPEC)';
   }
 
   const limpio = limpiarPrefijo(rawDirName).toUpperCase();
@@ -143,7 +156,7 @@ function listarArchivosRecursivo(dir) {
       const ext = path.extname(entry.name).replace('.', '').toUpperCase() || 'ARCHIVO';
       resultado.push({
         nombre: entry.name,
-        ruta: `data/ddc-planeamientos/${rel}`,
+        ruta: `assets/data/ddc-planeamientos/${rel}`,
         tipo: ext,
         tamanoBytes: stat.size,
         tamanoLegible: formatearTamano(stat.size)
@@ -191,6 +204,173 @@ function generarCatalogo() {
         .filter((d) => d.isDirectory())
         .sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true }));
 
+      // Caso especial EPJA: promover Francés e Inglés cuando lenguas-extranjeras está directamente bajo EPJA
+      const esLenguasEpjaDirecto =
+        meta.codigo === 'EPJA' &&
+        /^lenguas[\s_-]+extranjeras$/i.test(limpiarPrefijo(areaDir.name)) &&
+        subDirs.length > 0;
+
+      if (esLenguasEpjaDirecto) {
+        for (const idiomaDir of subDirs) {
+          const idiomaPath = path.join(areaPath, idiomaDir.name);
+          const idiomaNombre = toTitleCaseEs(idiomaDir.name);
+          const nivelesIdioma = fs
+            .readdirSync(idiomaPath, { withFileTypes: true })
+            .filter((d) => d.isDirectory())
+            .sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true }));
+
+          if (nivelesIdioma.length === 0) {
+            const relDir = path.relative(baseDir, idiomaPath).replace(/\\/g, '/');
+            const archivos = listarArchivosRecursivo(idiomaPath);
+            registros.push({
+              id: `ddc-2027-${String(seq++).padStart(3, '0')}`,
+              ofertaCodigo: meta.codigo,
+              ofertaNombre: meta.nombre,
+              ofertaBadgeColor: meta.badgeColor,
+              asignatura: idiomaNombre,
+              grado: 'Nivel Único',
+              rutaRelativa: `assets/data/ddc-planeamientos/${relDir}`,
+              archivos,
+              archivoPrincipal: archivos[0]?.nombre || '',
+              rutaDescarga: archivos[0]?.ruta || '',
+              descargas: 0,
+              vigencia: '2027'
+            });
+          } else {
+            for (const nivDir of nivelesIdioma) {
+              const nivPath = path.join(idiomaPath, nivDir.name);
+              const relDir = path.relative(baseDir, nivPath).replace(/\\/g, '/');
+              const archivos = listarArchivosRecursivo(nivPath);
+              registros.push({
+                id: `ddc-2027-${String(seq++).padStart(3, '0')}`,
+                ofertaCodigo: meta.codigo,
+                ofertaNombre: meta.nombre,
+                ofertaBadgeColor: meta.badgeColor,
+                asignatura: idiomaNombre,
+                grado: normalizarGrado(nivDir.name, relDir),
+                rutaRelativa: `assets/data/ddc-planeamientos/${relDir}`,
+                archivos,
+                archivoPrincipal: archivos[0]?.nombre || '',
+                rutaDescarga: archivos[0]?.ruta || '',
+                descargas: 0,
+                vigencia: '2027'
+              });
+            }
+          }
+        }
+        continue;
+      }
+
+      // Caso especial EPJA: desenvolver 2.PLANTILLAS DE PLANEAMIENTO DIDÁCTICO / plantillas-de-planeamiento-didactico
+      const esContenedorEpja =
+        meta.codigo === 'EPJA' &&
+        /^(?:2\.plantillas|plantillas-de-planeamiento-didactico|2\.gu[ií]as|guias-especificas)/i.test(
+          areaDir.name.trim()
+        );
+
+      if (esContenedorEpja) {
+        for (const asigDir of subDirs) {
+          const asigPath = path.join(areaPath, asigDir.name);
+          const asigSubDirs = fs
+            .readdirSync(asigPath, { withFileTypes: true })
+            .filter((d) => d.isDirectory())
+            .sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true }));
+
+          const esLenguasExtranjeras = /^lenguas[\s_-]+extranjeras$/i.test(
+            limpiarPrefijo(asigDir.name)
+          );
+
+          if (esLenguasExtranjeras && asigSubDirs.length > 0) {
+            // Promover Francés e Inglés como asignaturas directas en Vista 2
+            for (const idiomaDir of asigSubDirs) {
+              const idiomaPath = path.join(asigPath, idiomaDir.name);
+              const idiomaNombre = toTitleCaseEs(idiomaDir.name);
+              const nivelesIdioma = fs
+                .readdirSync(idiomaPath, { withFileTypes: true })
+                .filter((d) => d.isDirectory())
+                .sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true }));
+
+              if (nivelesIdioma.length === 0) {
+                const relDir = path.relative(baseDir, idiomaPath).replace(/\\/g, '/');
+                const archivos = listarArchivosRecursivo(idiomaPath);
+                registros.push({
+                  id: `ddc-2027-${String(seq++).padStart(3, '0')}`,
+                  ofertaCodigo: meta.codigo,
+                  ofertaNombre: meta.nombre,
+                  ofertaBadgeColor: meta.badgeColor,
+                  asignatura: idiomaNombre,
+                  grado: 'Nivel Único',
+                  rutaRelativa: `assets/data/ddc-planeamientos/${relDir}`,
+                  archivos,
+                  archivoPrincipal: archivos[0]?.nombre || '',
+                  rutaDescarga: archivos[0]?.ruta || '',
+                  descargas: 0,
+                  vigencia: '2027'
+                });
+              } else {
+                for (const nivDir of nivelesIdioma) {
+                  const nivPath = path.join(idiomaPath, nivDir.name);
+                  const relDir = path.relative(baseDir, nivPath).replace(/\\/g, '/');
+                  const archivos = listarArchivosRecursivo(nivPath);
+                  registros.push({
+                    id: `ddc-2027-${String(seq++).padStart(3, '0')}`,
+                    ofertaCodigo: meta.codigo,
+                    ofertaNombre: meta.nombre,
+                    ofertaBadgeColor: meta.badgeColor,
+                    asignatura: idiomaNombre,
+                    grado: normalizarGrado(nivDir.name, relDir),
+                    rutaRelativa: `assets/data/ddc-planeamientos/${relDir}`,
+                    archivos,
+                    archivoPrincipal: archivos[0]?.nombre || '',
+                    rutaDescarga: archivos[0]?.ruta || '',
+                    descargas: 0,
+                    vigencia: '2027'
+                  });
+                }
+              }
+            }
+          } else if (asigSubDirs.length === 0) {
+            const relDir = path.relative(baseDir, asigPath).replace(/\\/g, '/');
+            const archivos = listarArchivosRecursivo(asigPath);
+            registros.push({
+              id: `ddc-2027-${String(seq++).padStart(3, '0')}`,
+              ofertaCodigo: meta.codigo,
+              ofertaNombre: meta.nombre,
+              ofertaBadgeColor: meta.badgeColor,
+              asignatura: toTitleCaseEs(asigDir.name),
+              grado: 'Nivel Único',
+              rutaRelativa: `assets/data/ddc-planeamientos/${relDir}`,
+              archivos,
+              archivoPrincipal: archivos[0]?.nombre || '',
+              rutaDescarga: archivos[0]?.ruta || '',
+              descargas: 0,
+              vigencia: '2027'
+            });
+          } else {
+            for (const nivDir of asigSubDirs) {
+              const nivPath = path.join(asigPath, nivDir.name);
+              const relDir = path.relative(baseDir, nivPath).replace(/\\/g, '/');
+              const archivos = listarArchivosRecursivo(nivPath);
+              registros.push({
+                id: `ddc-2027-${String(seq++).padStart(3, '0')}`,
+                ofertaCodigo: meta.codigo,
+                ofertaNombre: meta.nombre,
+                ofertaBadgeColor: meta.badgeColor,
+                asignatura: toTitleCaseEs(asigDir.name),
+                grado: normalizarGrado(nivDir.name, relDir),
+                rutaRelativa: `assets/data/ddc-planeamientos/${relDir}`,
+                archivos,
+                archivoPrincipal: archivos[0]?.nombre || '',
+                rutaDescarga: archivos[0]?.ruta || '',
+                descargas: 0,
+                vigencia: '2027'
+              });
+            }
+          }
+        }
+        continue;
+      }
+
       // En Unidocentes, las subcarpetas de Matemática son paquetes descomprimidos (nivel único)
       const esUnidocentes = meta.codigo === 'UNIDOCENTES';
 
@@ -216,7 +396,7 @@ function generarCatalogo() {
           asignatura,
           grado,
           ...(esOrientaciones ? { esOrientaciones: true } : {}),
-          rutaRelativa: `data/ddc-planeamientos/${relDir}`,
+          rutaRelativa: `assets/data/ddc-planeamientos/${relDir}`,
           archivos,
           archivoPrincipal: archivos[0]?.nombre || '',
           rutaDescarga: archivos[0]?.ruta || '',
@@ -237,7 +417,7 @@ function generarCatalogo() {
             ofertaBadgeColor: meta.badgeColor,
             asignatura: areaNombre,
             grado,
-            rutaRelativa: `data/ddc-planeamientos/${relDir}`,
+            rutaRelativa: `assets/data/ddc-planeamientos/${relDir}`,
             archivos,
             archivoPrincipal: archivos[0]?.nombre || '',
             rutaDescarga: archivos[0]?.ruta || '',

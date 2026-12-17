@@ -16,7 +16,7 @@ const sampleCatalog = [
     ofertaBadgeColor: 'teal',
     asignatura: 'Educación Preescolar',
     grado: 'Transición',
-    archivos: [{ nombre: 'plan-transicion.zip', tipo: 'ZIP', ruta: '/data/ddc-planeamientos/preescolar/transicion/plan-transicion.zip', tamanoLegible: '1.0 KB' }]
+    archivos: [{ nombre: 'plan-transicion.zip', tipo: 'ZIP', ruta: '/assets/data/ddc-planeamientos/preescolar/transicion/plan-transicion.zip', tamanoLegible: '1.0 KB' }]
   },
   {
     id: 'DDC-2027-002',
@@ -25,7 +25,7 @@ const sampleCatalog = [
     ofertaBadgeColor: 'teal',
     asignatura: 'Educación Preescolar',
     grado: 'Materno Infantil (Interactivo I)',
-    archivos: [{ nombre: 'plan-interactivo-i.zip', tipo: 'ZIP', ruta: '/data/ddc-planeamientos/preescolar/interactivo-i/plan-interactivo-i.zip', tamanoLegible: '1.0 KB' }]
+    archivos: [{ nombre: 'plan-interactivo-i.zip', tipo: 'ZIP', ruta: '/assets/data/ddc-planeamientos/preescolar/interactivo-i/plan-interactivo-i.zip', tamanoLegible: '1.0 KB' }]
   },
   {
     id: 'DDC-2027-003',
@@ -34,7 +34,7 @@ const sampleCatalog = [
     ofertaBadgeColor: 'amber',
     asignatura: 'Matemática',
     grado: 'Sexto Año (6°)',
-    archivos: [{ nombre: 'plan-mate-6.zip', tipo: 'ZIP', ruta: '/data/ddc-planeamientos/primaria/mate-6.zip', tamanoLegible: '2.0 KB' }]
+    archivos: [{ nombre: 'plan-mate-6.zip', tipo: 'ZIP', ruta: '/assets/data/ddc-planeamientos/primaria/mate-6.zip', tamanoLegible: '2.0 KB' }]
   },
   {
     id: 'DDC-2027-004',
@@ -43,7 +43,7 @@ const sampleCatalog = [
     ofertaBadgeColor: 'amber',
     asignatura: 'Español',
     grado: 'Primer Año (1°)',
-    archivos: [{ nombre: 'plan-esp-1.zip', tipo: 'ZIP', ruta: '/data/ddc-planeamientos/primaria/esp-1.zip', tamanoLegible: '1.5 KB' }]
+    archivos: [{ nombre: 'plan-esp-1.zip', tipo: 'ZIP', ruta: '/assets/data/ddc-planeamientos/primaria/esp-1.zip', tamanoLegible: '1.5 KB' }]
   },
   {
     id: 'DDC-2027-005',
@@ -52,7 +52,7 @@ const sampleCatalog = [
     ofertaBadgeColor: 'amber',
     asignatura: 'Matemática',
     grado: 'Primer Año (1°)',
-    archivos: [{ nombre: 'plan-mate-1.zip', tipo: 'ZIP', ruta: '/data/ddc-planeamientos/primaria/mate-1.zip', tamanoLegible: '1.8 KB' }]
+    archivos: [{ nombre: 'plan-mate-1.zip', tipo: 'ZIP', ruta: '/assets/data/ddc-planeamientos/primaria/mate-1.zip', tamanoLegible: '1.8 KB' }]
   }
 ];
 
@@ -65,7 +65,7 @@ describe('Suite 1: planes2027Data (Capa de Datos y Selectores Curriculares)', ()
 
     expect(await fetchPlanesCatalog()).toEqual(catalog);
     const [url, options] = global.fetch.mock.calls[0];
-    expect(url).toContain('data/ddc-datos.json');
+    expect(url).toContain('assets/data/ddc-datos.json');
     expect(options.cache).toBe('no-cache');
     expect(getItem).not.toHaveBeenCalled();
     expect(setItem).not.toHaveBeenCalled();

@@ -2,7 +2,7 @@ import { resolverRutaPublica } from '../utils/rutas';
 
 /**
  * Capa de datos desacoplada para el repositorio de planes curriculares 2027.
- * El catálogo oficial se consulta dinámicamente mediante fetch() a data/ddc-datos.json
+ * El catálogo oficial se consulta dinámicamente mediante fetch() a assets/data/ddc-datos.json
  * para permitir actualizaciones en caliente sin recompilar el bundle de React.
  */
 
@@ -164,7 +164,7 @@ export function getPlanesBySelection(planes = [], ofertaCodigo, asignatura, grad
  * @returns {Promise<Array<any>>}
  */
 export async function fetchPlanesCatalog() {
-  const url = resolverRutaPublica('data/ddc-datos.json');
+  const url = resolverRutaPublica('assets/data/ddc-datos.json');
   const response = await fetch(url, {
     cache: 'no-cache'
   });

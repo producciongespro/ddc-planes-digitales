@@ -16,10 +16,10 @@ const mockSamplePlanes = [
     grado: 'Materno Infantil (Interactivo I)',
     rutaRelativa: 'preescolar',
     archivos: [
-      { nombre: 'plan-interactivo-i.zip', tipo: 'ZIP', ruta: '/data/ddc-planeamientos/preescolar/interactivo-i/plan-interactivo-i.zip', tamanoBytes: 1024, tamanoLegible: '1 KB' }
+      { nombre: 'plan-interactivo-i.zip', tipo: 'ZIP', ruta: '/assets/data/ddc-planeamientos/preescolar/interactivo-i/plan-interactivo-i.zip', tamanoBytes: 1024, tamanoLegible: '1 KB' }
     ],
     archivoPrincipal: 'plan-interactivo-i.zip',
-    rutaDescarga: '/data/ddc-planeamientos/preescolar/interactivo-i/plan-interactivo-i.zip',
+    rutaDescarga: '/assets/data/ddc-planeamientos/preescolar/interactivo-i/plan-interactivo-i.zip',
     vigencia: '2027'
   }
 ];

@@ -11,7 +11,7 @@ describe('Suite 6: chaos (Arnés de Caos y Resiliencia Extrema)', () => {
   });
 
   it('El flujo guiado de 4 pantallas permite llegar a Contenido y descargar un archivo sin registrar estadísticas', async () => {
-    const archivo = { nombre: 'plan.zip', tipo: 'ZIP', ruta: '/data/ddc-planeamientos/plan.zip', tamanoLegible: '1 KB' };
+    const archivo = { nombre: 'plan.zip', tipo: 'ZIP', ruta: '/assets/data/ddc-planeamientos/plan.zip', tamanoLegible: '1 KB' };
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => [{
@@ -44,7 +44,7 @@ describe('Suite 6: chaos (Arnés de Caos y Resiliencia Extrema)', () => {
   });
 
   it('genera y descarga un único archivo ZIP con nivel y fecha/hora al pulsar Descargar todo (2+ archivos)', async () => {
-    const archivos = [1, 2].map((n) => ({ nombre: `plan-${n}.pdf`, tipo: 'PDF', ruta: `/data/ddc-planeamientos/plan-${n}.pdf`, tamanoLegible: '1 KB' }));
+    const archivos = [1, 2].map((n) => ({ nombre: `plan-${n}.pdf`, tipo: 'PDF', ruta: `/assets/data/ddc-planeamientos/plan-${n}.pdf`, tamanoLegible: '1 KB' }));
     global.fetch = vi.fn().mockImplementation((url) => {
       if (String(url).includes('ddc-datos.json')) {
         return Promise.resolve({
@@ -128,9 +128,9 @@ describe('Suite 6: chaos (Arnés de Caos y Resiliencia Extrema)', () => {
           asignatura: 'Ciencias',
           grado: 'Cuarto Año (4°)',
           rutaRelativa: 'ciencias/4',
-          archivos: [{ nombre: 'Plan.zip', tipo: 'ZIP', ruta: '/data/ddc-planeamientos/p.zip', tamanoBytes: 500, tamanoLegible: '500 B' }],
+          archivos: [{ nombre: 'Plan.zip', tipo: 'ZIP', ruta: '/assets/data/ddc-planeamientos/p.zip', tamanoBytes: 500, tamanoLegible: '500 B' }],
           archivoPrincipal: 'Plan.zip',
-          rutaDescarga: '/data/ddc-planeamientos/p.zip',
+          rutaDescarga: '/assets/data/ddc-planeamientos/p.zip',
           vigencia: '2027'
         }
       ]
@@ -238,7 +238,7 @@ describe('Suite 6: chaos (Arnés de Caos y Resiliencia Extrema)', () => {
         ofertaNombre: 'I y II Ciclos',
         asignatura: 'Matemática',
         grado: 'Primer Año (1°)',
-        archivos: [{ nombre: 'M.zip', tipo: 'ZIP', ruta: '/data/ddc-planeamientos/m.zip', tamanoBytes: 100, tamanoLegible: '100 B' }]
+        archivos: [{ nombre: 'M.zip', tipo: 'ZIP', ruta: '/assets/data/ddc-planeamientos/m.zip', tamanoBytes: 100, tamanoLegible: '100 B' }]
       }
     ];
 

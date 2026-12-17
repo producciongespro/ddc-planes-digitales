@@ -15,10 +15,10 @@ const mockPlanes = [
     grado: 'Transición',
     rutaRelativa: 'preescolar/transicion',
     archivos: [
-      { nombre: 'plan-transicion.zip', tipo: 'ZIP', ruta: '/data/ddc-planeamientos/preescolar/transicion/plan-transicion.zip', tamanoBytes: 1024, tamanoLegible: '1.0 KB' }
+      { nombre: 'plan-transicion.zip', tipo: 'ZIP', ruta: '/assets/data/ddc-planeamientos/preescolar/transicion/plan-transicion.zip', tamanoBytes: 1024, tamanoLegible: '1.0 KB' }
     ],
     archivoPrincipal: 'plan-transicion.zip',
-    rutaDescarga: '/data/ddc-planeamientos/preescolar/transicion/plan-transicion.zip',
+    rutaDescarga: '/assets/data/ddc-planeamientos/preescolar/transicion/plan-transicion.zip',
     vigencia: '2027'
   },
   {
@@ -30,10 +30,10 @@ const mockPlanes = [
     grado: 'Sexto Año (6°)',
     rutaRelativa: 'primero-y-segundo-ciclos/matematica/sexto',
     archivos: [
-      { nombre: 'plan-mate-6.zip', tipo: 'ZIP', ruta: '/data/ddc-planeamientos/primaria/mate-6.zip', tamanoBytes: 2048, tamanoLegible: '2.0 KB' }
+      { nombre: 'plan-mate-6.zip', tipo: 'ZIP', ruta: '/assets/data/ddc-planeamientos/primaria/mate-6.zip', tamanoBytes: 2048, tamanoLegible: '2.0 KB' }
     ],
     archivoPrincipal: 'plan-mate-6.zip',
-    rutaDescarga: '/data/ddc-planeamientos/primaria/mate-6.zip',
+    rutaDescarga: '/assets/data/ddc-planeamientos/primaria/mate-6.zip',
     vigencia: '2027'
   },
   {
@@ -45,10 +45,10 @@ const mockPlanes = [
     grado: 'Primer Año (1°)',
     rutaRelativa: 'primero-y-segundo-ciclos/ciencias/primero',
     archivos: [
-      { nombre: 'plan-ciencias-1.zip', tipo: 'ZIP', ruta: '/data/ddc-planeamientos/primaria/ciencias-1.zip', tamanoBytes: 1024, tamanoLegible: '1.0 KB' }
+      { nombre: 'plan-ciencias-1.zip', tipo: 'ZIP', ruta: '/assets/data/ddc-planeamientos/primaria/ciencias-1.zip', tamanoBytes: 1024, tamanoLegible: '1.0 KB' }
     ],
     archivoPrincipal: 'plan-ciencias-1.zip',
-    rutaDescarga: '/data/ddc-planeamientos/primaria/ciencias-1.zip',
+    rutaDescarga: '/assets/data/ddc-planeamientos/primaria/ciencias-1.zip',
     vigencia: '2027'
   },
   {
@@ -60,11 +60,11 @@ const mockPlanes = [
     grado: 'Segundo Año (2°)',
     rutaRelativa: 'primero-y-segundo-ciclos/espanol/segundo',
     archivos: [
-      { nombre: 'plan-espanol-2-s1.zip', tipo: 'ZIP', ruta: '/data/ddc-planeamientos/primaria/espanol-2-s1.zip', tamanoBytes: 1024, tamanoLegible: '1.0 KB' },
-      { nombre: 'plan-espanol-2-s2.zip', tipo: 'ZIP', ruta: '/data/ddc-planeamientos/primaria/espanol-2-s2.zip', tamanoBytes: 2048, tamanoLegible: '2.0 KB' }
+      { nombre: 'plan-espanol-2-s1.zip', tipo: 'ZIP', ruta: '/assets/data/ddc-planeamientos/primaria/espanol-2-s1.zip', tamanoBytes: 1024, tamanoLegible: '1.0 KB' },
+      { nombre: 'plan-espanol-2-s2.zip', tipo: 'ZIP', ruta: '/assets/data/ddc-planeamientos/primaria/espanol-2-s2.zip', tamanoBytes: 2048, tamanoLegible: '2.0 KB' }
     ],
     archivoPrincipal: 'plan-espanol-2-s1.zip',
-    rutaDescarga: '/data/ddc-planeamientos/primaria/espanol-2-s1.zip',
+    rutaDescarga: '/assets/data/ddc-planeamientos/primaria/espanol-2-s1.zip',
     vigencia: '2027'
   }
 ];

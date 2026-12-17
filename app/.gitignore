@@ -16,7 +16,7 @@ coverage/
 .eslintcache
 
 # Estructura física de planeamientos y ZIPs generados (no se versionan)
-# public/data/ddc-planeamientos/
+# public/assets/data/ddc-planeamientos/
 *.zip
 documentacion/estructura/
 

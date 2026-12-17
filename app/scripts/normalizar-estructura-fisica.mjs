@@ -5,12 +5,15 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const appDir = path.resolve(__dirname, '..');
-const baseDir = path.join(appDir, 'public', 'data', 'ddc-planeamientos');
-const jsonPath = path.join(appDir, 'public', 'data', 'ddc-datos.json');
+const baseDir = path.join(appDir, 'public', 'assets', 'data', 'ddc-planeamientos');
+const jsonPath = path.join(appDir, 'public', 'assets', 'data', 'ddc-datos.json');
 
 function slugifyFolder(name = '', parentRel = '') {
-  // Caso puntual: 5.DÉCIMO en Música Secundaria -> undecimo
-  if (parentRel.toLowerCase().includes('musical') && /^5\.d[eé]cimo$/i.test(name.trim())) {
+  // Caso puntual: 5.DÉCIMO en Música e Italiano (Secundaria) -> undecimo
+  if (
+    (parentRel.toLowerCase().includes('musical') || parentRel.toLowerCase().includes('italiano')) &&
+    /^5\.d[eé]cimo$/i.test(name.trim())
+  ) {
     return 'undecimo';
   }
   // 00_Orientaciones / 0.ORIENTACIONES / 1.ORIENTACIONES* -> orientaciones
@@ -136,7 +139,7 @@ function normalizarArbol() {
   }
 
   // Update ddc-datos.json preserving all official display names!
-  const prefix = 'data/ddc-planeamientos/';
+  const prefix = 'assets/data/ddc-planeamientos/';
   let updatedRecords = 0;
   let missingOnDisk = 0;
 

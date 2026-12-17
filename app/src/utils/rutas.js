@@ -9,7 +9,7 @@
 const BASE = import.meta.env?.BASE_URL ?? '/';
 
 /**
- * Convierte una ruta pública (p. ej. `/data/archivo.pdf` o `assets/x.png`)
+ * Convierte una ruta pública (p. ej. `/assets/data/archivo.pdf` o `assets/x.png`)
  * en una ruta resoluble desde la ubicación real de la aplicación.
  * Las URL absolutas (http, https, data, blob) se devuelven sin cambios.
  * @param {string} ruta
